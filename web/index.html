@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f4ee">
+    <meta name="description" content="A study workspace with six subjects, interactive figures, and independent practice." data-i18n-content="description">
+    <meta name="apple-mobile-web-app-title" content="CF NEXT Harness">
+    <title>CF NEXT Harness</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/scene/scene.css">
+    <link rel="stylesheet" href="/scene/teaching-steps.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/study-workspace.css">
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-ui="跳到学习内容">Skip to study content</a>
+    <header class="masthead">
+      <div class="mast-inner frame">
+        <button type="button" class="wordmark" id="home-button" aria-label="CF NEXT Harness home" data-i18n-aria-label="brandHome">
+          <img class="brand-mark" src="/icon.svg" alt="" width="40" height="40">
+          <span class="brand-lockup">
+            <span class="brand-title">CF NEXT</span>
+            <span class="brand-context" id="brand-descriptor">Harness</span>
+          </span>
+        </button>
+        <nav class="mast-actions" aria-label="Study workspace" data-ui-aria-label="工作台">
+          <button class="quiet icon-text" type="button" id="history-button" data-icon="history" title="Study history" data-ui-title="学习记录" aria-label="Study history" data-ui-aria-label="学习记录"><span data-ui="学习记录">Study history</span></button>
+          <button class="quiet icon-text locale-trigger" type="button" id="language-button" data-icon="globe" data-i18n-aria-label="selectLanguage" aria-label="Interface language"><span id="language-indicator">EN</span></button>
+          <button class="quiet icon-text" type="button" id="settings-button" data-icon="settings" title="Study settings" data-ui-title="学习设置" aria-label="Study settings" data-ui-aria-label="学习设置"><span data-ui="设置">Settings</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="frame main-frame" id="main" tabindex="-1">
+      <nav class="subjects" id="subjects" aria-label="Choose a subject" data-ui-aria-label="选择学科"></nav>
+      <p class="notice page-notice offline-banner" id="offline-banner" role="status" hidden></p>
+      <p class="notice page-notice" id="global-notice" role="status" hidden></p>
+      <section class="notice page-notice study-storage-notice" id="study-storage-notice" hidden aria-labelledby="study-storage-message">
+        <p id="study-storage-message" role="status"></p>
+        <label id="study-storage-draft-label" class="form-field" hidden>
+          <span data-journey="unsavedQuestion">Unsent question</span>
+          <textarea id="study-storage-draft" rows="2" readonly></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="secondary" id="study-storage-reload" data-journey="loadSavedStudy">Load saved study</button>
+          <button type="button" class="secondary" id="study-storage-restore" data-journey="restoreUnsent" hidden>Put question back</button>
+          <button type="button" class="quiet" id="study-storage-dismiss" data-journey="discardUnsent" hidden>Dismiss draft</button>
+        </div>
+      </section>
+
+      <section id="home" class="home" aria-labelledby="home-heading">
+        <div class="welcome">
+          <div class="welcome-copy">
+            <div class="welcome-context">
+              <p class="section-kicker" id="welcome-subject"></p>
+              <button type="button" id="profile-shortcut" class="text-action icon-text" data-icon="settings"><span id="profile-shortcut-label" data-journey="chooseLevel">Level &amp; age</span></button>
+            </div>
+            <h1 id="home-heading" tabindex="-1" data-journey="startLearning">Start learning</h1>
+            <p id="welcome-summary" class="intro" data-journey="studyIntro">Get a hint, work through the steps, then try one yourself.</p>
+            <div id="resume-list" class="resume-list home-resume" hidden>
+              <button type="button" id="continue-start" class="resume-card" data-icon-after="arrow">
+                <span data-journey="continueLast">Continue last lesson</span>
+                <strong id="resume-title" class="resume-title"></strong>
+                <span id="resume-context" class="topic-description"></span>
+              </button>
+            </div>
+            <section class="home-intake" aria-labelledby="my-question-heading">
+              <h2 id="my-question-heading" class="sr-only" data-journey="myQuestion">My question</h2>
+              <div class="intake-heading">
+                <button type="button" id="ask-start" class="intake-label icon-text" data-icon="edit" aria-controls="question"><span data-journey="myQuestion">My question</span></button>
+                <button type="button" id="scan-start" class="secondary icon-text" data-icon="camera" aria-haspopup="dialog"><span data-journey="photoProblem">Use a photo</span></button>
+              </div>
+              <div id="home-compose"></div>
+            </section>
+            <div class="home-paths">
+              <div id="home-example" class="home-example"></div>
+              <div class="home-tools">
+                <button type="button" id="browse-button" class="text-action icon-text" data-icon="book"><span data-ui="按课题开始">Browse topics</span></button>
+                <button type="button" id="quick-practice" class="text-action icon-text" data-icon="practice"><span data-ui="做一道练习">Try a practice question</span></button>
+              </div>
+            </div>
+            <div class="model-entry">
+              <span id="home-model-state" class="helper">Local lessons are ready</span>
+              <button type="button" class="text-action" id="model-shortcut" data-model-copy="open" aria-haspopup="dialog">Model setup</button>
+            </div>
+          </div>
+        </div>
+        <section class="topic-section" id="topics" aria-labelledby="topics-heading" tabindex="-1">
+          <div class="section-heading">
+            <h2 id="topics-heading">Topics</h2>
+            <p id="coverage"></p>
+          </div>
+          <div class="topic-grid" id="topic-list"></div>
+        </section>
+      </section>
+
+      <section class="study" id="study" aria-labelledby="study-title" hidden>
+        <div class="study-header">
+          <div>
+            <p class="section-kicker" id="study-kicker"></p>
+            <h1 id="study-title" tabindex="-1"></h1>
+            <p class="study-language" id="study-language" data-i18n="lessonLanguage"></p>
+            <p class="study-save-receipt" id="study-save-receipt" role="status" hidden></p>
+          </div>
+          <div class="study-actions">
+            <button type="button" class="quiet icon-text" id="edit-problem" data-icon="edit" hidden><span data-journey="editQuestion">Edit question</span></button>
+            <button type="button" class="quiet icon-text" id="new-topic" data-icon="plus"><span data-journey="newStudyTopic">New topic</span></button>
+          </div>
+        </div>
+        <div class="study-grid">
+          <div class="study-reading">
+            <details id="worksheet-reference" class="worksheet-reference" hidden>
+              <summary id="worksheet-reference-heading" data-journey="seeOriginal">See original crop</summary>
+              <canvas id="worksheet-reference-canvas" role="img" data-worksheet-aria="reviewCrop" hidden></canvas>
+              <p id="worksheet-reference-source" class="worksheet-reviewed-source" hidden></p>
+              <p id="worksheet-reference-status" class="helper"></p>
+              <button type="button" id="reference-reimport" class="text-action icon-text" data-icon="image" hidden><span data-journey="reimport">Import photo again</span></button>
+              <form id="worksheet-print-form" hidden>
+                <label class="form-field" for="worksheet-print-reading">
+                  <span id="worksheet-print-label"></span>
+                  <input type="text" id="worksheet-print-reading" maxlength="16" autocomplete="off" spellcheck="false" aria-describedby="worksheet-print-help worksheet-print-status" required>
+                </label>
+                <p id="worksheet-print-help" class="helper"></p>
+                <button class="secondary" type="submit" id="worksheet-print-confirm"></button>
+                <p id="worksheet-print-status" class="helper" role="status" hidden></p>
+              </form>
+              <dl id="worksheet-reference-facts"></dl>
+              <section id="confirmed-worksheet-source" class="confirmed-source" aria-labelledby="confirmed-worksheet-heading" hidden>
+                <h3 id="confirmed-worksheet-heading" data-journey="confirmedWorksheetSource">Confirmed problem text</h3>
+                <p id="confirmed-worksheet-text" dir="auto"></p>
+              </section>
+              <section id="confirmed-japanese-source" aria-labelledby="confirmed-japanese-heading" hidden>
+                <h3 id="confirmed-japanese-heading" data-journey="confirmedJapaneseSource">Confirmed Japanese text</h3>
+                <p id="confirmed-japanese-text" lang="ja"></p>
+              </section>
+            </details>
+            <div id="scene-first"></div>
+            <div class="thread" id="thread" aria-label="Study history" data-ui-aria-label="学习记录">
+              <details id="past-turns" class="past-turns" hidden>
+                <summary id="past-turn-heading"></summary>
+                <div id="past-turn-list" class="thread-list"></div>
+              </details>
+              <div id="current-turn" class="thread-list"></div>
+            </div>
+            <div class="form-actions source-place-actions" id="line-edit-actions" role="group" hidden>
+              <button type="button" class="secondary" data-line-slot="m" data-journey="lineEditSlope">Set slope m</button>
+              <button type="button" class="secondary" data-line-slot="b" data-journey="lineEditIntercept">Set intercept b</button>
+              <button type="button" class="secondary" data-line-slot="x" data-journey="lineEditX">Set x</button>
+            </div>
+            <div class="form-actions source-place-actions" id="comparison-source-actions" role="group" hidden>
+              <button type="button" class="secondary" id="comparison-read-original" data-journey="chooseOriginalIntersection">Original intersection</button>
+              <button type="button" class="secondary" id="comparison-read-current" data-journey="chooseCurrentIntersection">Current intersection</button>
+            </div>
+            <div class="form-actions source-place-actions" id="source-place-actions" hidden>
+              <button type="button" class="quiet" id="source-place-keep" data-journey="keepJapaneseOriginal">Keep original</button>
+              <button type="button" class="secondary" id="source-place-open" data-journey="openJapanesePlaceExample" aria-haspopup="dialog">See replacement example</button>
+            </div>
+            <div class="study-next study-reveal">
+              <button type="button" id="explain" class="primary icon-text" data-icon-after="arrow"><span data-journey="nextStep">Next step</span></button>
+            </div>
+            <div id="scene-narrow"></div>
+            <div class="study-next" id="study-next">
+              <button type="button" id="new-exercise" class="primary icon-text" data-icon="practice"><span data-journey="tryNew">Try a new question</span></button>
+              <button type="button" id="next-ask" class="quiet icon-text" data-icon="edit" aria-controls="question"><span id="next-ask-label" data-journey="askFollow">Ask a follow-up</span></button>
+              <button type="button" id="online-focus" class="text-action" data-online-label="action" aria-haspopup="dialog" hidden>Focus this explanation online</button>
+            </div>
+            <p id="online-feedback" class="helper online-feedback" role="status" hidden></p>
+            <section class="exercise-panel" id="exercise-panel" aria-labelledby="exercise-title" hidden>
+              <div class="section-kicker" data-ui="独立作答">On your own</div>
+              <h2 id="exercise-title" tabindex="-1" data-ui="试一道新题">Try a new question</h2>
+              <p class="exercise-prompt" id="exercise-prompt"></p>
+              <form id="exercise-form">
+                <fieldset class="choices" id="exercise-choices" hidden>
+                  <legend class="sr-only" data-ui="选择答案">Choose an answer</legend>
+                  <div id="exercise-choice-items"></div>
+                </fieldset>
+                <label class="form-field" id="exercise-answer-label"><span data-ui="你的答案">Your answer</span>
+                  <input id="exercise-answer" name="answer" type="text" maxlength="400" placeholder="Enter your answer" data-ui-placeholder="写下答案" autocomplete="off">
+                </label>
+                <label class="form-field"><span data-ui="你的理由（可选）">Your reasoning (optional)</span>
+                  <textarea id="exercise-reason" name="reason" rows="2" maxlength="500" placeholder="How did you decide?" data-ui-placeholder="你是怎么判断的？"></textarea>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="primary" id="submit-exercise" data-ui="提交答案">Submit answer</button>
+                  <button type="button" class="quiet" id="exercise-hint" data-ui="看一条提示">Get a hint</button>
+                </div>
+              </form>
+              <div id="exercise-feedback" class="exercise-feedback" aria-live="polite"></div>
+              <section id="practice-complete" class="practice-complete" aria-labelledby="practice-complete-title" hidden>
+                <h3 id="practice-complete-title" tabindex="-1" data-journey="afterPractice">What you practiced</h3>
+                <p id="practice-learned" class="helper"></p>
+                <div class="form-actions">
+                  <button type="button" id="practice-again" class="primary" data-journey="keepPracticing">Continue practicing</button>
+                  <button type="button" id="practice-home" class="quiet" data-journey="returnHome">Back to home</button>
+                </div>
+              </section>
+            </section>
+            <div id="study-compose"></div>
+          </div>
+          <div id="scene-wide" class="scene-wide"></div>
+        </div>
+      </section>
+
+      <form id="composer" class="composer" aria-label="Ask a study question" data-ui-aria-label="提出问题">
+        <div class="composer-box">
+          <label class="sr-only" id="composer-label" for="question" data-ui="输入问题">Enter your question</label>
+          <textarea id="question" name="question" rows="2" maxlength="1600" required placeholder="Write a question…" data-ui-placeholder="写下你想弄懂的问题…" aria-labelledby="composer-label" aria-describedby="question-error question-recovered"></textarea>
+          <p id="question-recovered" class="helper" role="status" data-journey="routeDraftRestored" hidden>Your question is back. Send it again to choose which subject to use.</p>
+          <p id="question-error" class="question-error" role="alert" data-journey="emptyQuestion" hidden>Enter a question to start.</p>
+          <div class="composer-toolbar">
+            <div class="composer-media">
+              <button type="button" class="quiet icon-text" id="camera-button" data-icon="camera"><span data-ui="拍题">Scan</span></button>
+              <button type="button" class="quiet icon-text" id="image-button" data-icon="image"><span data-ui="导入图片">Import photo</span></button>
+            </div>
+            <button id="send-question" class="primary icon-text" data-icon-after="arrow" type="submit"><span id="send-label" data-ui="开始学习">Start studying</span></button>
+          </div>
+        </div>
+        <div class="composer-status">
+          <p id="turn-status" role="status" hidden></p>
+          <button type="button" class="text-action" id="cancel-turn" hidden data-ui="取消本轮">Cancel current turn</button>
+          <p class="composer-availability" id="composer-availability" role="status" data-journey="localKeyOptional">Local lessons · No key needed</p>
+          <button type="button" class="text-action device-link icon-text" id="device-button" data-icon="device"><span data-journey="deviceEntry">Offline &amp; install</span></button>
+        </div>
+      </form>
+      <input type="file" id="camera-file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+      <input type="file" id="image-file" accept="image/jpeg,image/png,image/webp" hidden>
+      <input type="file" id="reference-file" accept="image/jpeg,image/png,image/webp" hidden>
+      <section class="visual-panel" id="visual-panel" aria-label="Interactive figure" data-ui-aria-label="互动图解" hidden>
+        <div class="visual-heading"><span id="visual-symbol" aria-hidden="true">◇</span><h2 data-ui="互动图解">Interactive figure</h2><span id="visual-reference" class="figure-reference"></span></div>
+        <div id="visual-guide" class="visual-guide" hidden>
+          <p id="visual-guide-copy"></p>
+          <button id="example-change" type="button" class="primary icon-text" data-icon-after="arrow"><span></span></button>
+        </div>
+        <div id="visual-views" class="visual-views" role="group" aria-label="Figure views" hidden>
+          <button type="button" id="visual-live" aria-pressed="true" aria-controls="scene">Explore the figure</button>
+          <button type="button" id="visual-steps" aria-pressed="false" aria-controls="teaching-player">See how it changes</button>
+        </div>
+        <div id="scene"></div>
+        <div id="teaching-player" hidden></div>
+      </section>
+    </main>
+
+    <dialog id="source-place-dialog" class="prompt-dialog" aria-labelledby="source-place-heading" aria-describedby="source-place-help">
+      <div class="dialog-heading">
+        <h2 id="source-place-heading" data-journey="openJapanesePlaceExample">See replacement example</h2>
+      </div>
+      <p id="source-place-help" data-journey="japanesePlaceExampleHelp">This shows a separate example. Your confirmed sentence stays as it is.</p>
+      <p id="source-place-original" lang="ja"></p>
+      <form id="source-place-form">
+        <label class="form-field">
+          <span data-journey="japaneseExamplePlace">New place</span>
+          <select id="source-place-choice" required></select>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="quiet" id="source-place-back" data-close data-ui="返回">Back</button>
+          <button type="button" class="primary" id="source-place-confirm" data-journey="showJapanesePlaceExample" disabled>Show example</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="language-dialog" class="prompt-dialog" aria-labelledby="language-heading">
+      <div class="dialog-heading">
+        <h2 id="language-heading" data-i18n="selectLanguage">Interface language</h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" aria-label="Close confirmation" data-ui-aria-label="关闭语言选择"></button>
+      </div>
+      <div id="language-list" class="language-list"></div>
+    </dialog>
+
+    <dialog id="scan-dialog" class="prompt-dialog" aria-labelledby="scan-heading">
+      <div class="dialog-heading">
+        <h2 id="scan-heading" data-journey="photoProblem">Use a photo</h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" aria-label="Close image review" data-ui-aria-label="关闭题图"></button>
+      </div>
+      <p class="helper decision-note" data-i18n="scanDescription">Printed English or horizontal Japanese. Photos stay on this device.</p>
+      <div class="form-actions scan-actions">
+        <button type="button" id="scan-camera" class="primary icon-text" data-icon="camera"><span data-journey="takePhoto">Take a photo</span></button>
+        <button type="button" id="scan-album" class="secondary icon-text" data-icon="image"><span data-ui="导入图片">Import photo</span></button>
+      </div>
+      <button type="button" id="scan-manual" class="text-action icon-text" data-icon="edit"><span data-journey="typeInstead">Type instead</span></button>
+    </dialog>
+
+    <dialog id="history-dialog" class="sheet" aria-labelledby="history-heading">
+      <div class="dialog-heading">
+        <h2 id="history-heading" data-ui="学习记录">Study history</h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" aria-label="Close study history" data-ui-aria-label="关闭学习记录"></button>
+      </div>
+      <div id="history-list"></div>
+    </dialog>
+
+    <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-heading">
+      <div class="dialog-heading">
+        <h2 id="settings-heading" data-ui="学习设置">Study settings</h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" aria-label="Close study settings" data-ui-aria-label="关闭学习设置"></button>
+      </div>
+      <div class="model-entry settings-model-entry">
+        <span id="settings-model-state" class="helper">Local lessons are ready</span>
+        <button type="button" class="text-action" id="settings-model-open" data-model-copy="open" aria-haspopup="dialog">Model setup</button>
+      </div>
+      <form id="profile-form">
+        <h3 id="profile-heading" data-ui="学科偏好">Subject preferences</h3>
+        <label class="form-field" id="course-field"><span data-ui="课程体系">Curriculum</span>
+          <select id="course"><option value="" data-ui="未指定">Unspecified</option><option value="england-ks3" data-ui="英格兰 KS3">England KS3</option></select>
+        </label>
+        <label class="form-field" id="grade-field"><span data-ui="参考年级">Grade or school year</span>
+          <select id="grade"><option value="" data-ui="未指定">Unspecified</option></select>
+        </label>
+        <label class="form-field" id="level-field" hidden><span id="level-heading" data-ui="学习水平">Learning level</span><select id="level"></select></label>
+        <label class="form-field"><span data-ui="使用目标（可选）">Study goal (optional)</span><select id="goal"></select></label>
+        <label class="form-field"><span data-ui="适龄呈现">Age-appropriate presentation</span>
+          <select id="age-band"><option value="unknown" data-ui="未指定">Unspecified</option><option value="child" data-ui="儿童">Child</option><option value="teen" data-ui="青少年">Teen</option><option value="adult" data-ui="成人">Adult</option></select>
+        </label>
+        <p id="profile-note" class="helper"></p>
+        <button type="submit" class="primary" data-ui="保存偏好">Save preferences</button>
+      </form>
+      <section class="settings-group" id="device-settings" aria-labelledby="device-heading">
+        <h3 id="device-heading" tabindex="-1" data-ui="本机运行">On this device</h3>
+        <p id="device-details" role="status"></p>
+        <p id="device-notice" role="status" hidden></p>
+        <section class="install-guide-card" aria-labelledby="install-guide-heading">
+          <img src="/icon-192.png" alt="" width="48" height="48">
+          <div>
+            <h4 id="install-guide-heading" data-i18n="pwa.installTitle">Install on this device</h4>
+            <p id="install-guide" class="helper"></p>
+            <button type="button" class="primary" id="install-app" data-i18n="pwa.installAction" hidden>Install app</button>
+            <p id="ios-storage-note" class="helper" data-online-label="unsupported" hidden>Old progress stays in Safari. Open the installed app online once.</p>
+          </div>
+        </section>
+        <dl class="device-readiness" id="device-readiness">
+          <dt data-journey="installState">Installation</dt><dd id="readiness-install"></dd>
+          <dt data-journey="offlineShell">Offline app</dt><dd id="readiness-shell"></dd>
+          <dt data-journey="localLessons">Local lessons</dt><dd id="readiness-lessons"></dd>
+          <dt data-journey="englishOcr">Printed English OCR</dt><dd id="readiness-eng"></dd>
+          <dt data-journey="japaneseOcr">Horizontal printed Japanese OCR</dt><dd id="readiness-jpn"></dd>
+          <dt data-journey="localProgress">Study records</dt><dd id="readiness-progress"></dd>
+        </dl>
+      </section>
+      <section class="settings-group" aria-labelledby="privacy-heading">
+        <h3 id="privacy-heading" data-ui="本机记录">On-device history</h3>
+        <p id="progress-summary" class="helper" hidden></p>
+        <p class="helper decision-note" data-journey="historyPrivacy">Confirmed text and practice stay in this browser. You can clear them here.</p>
+        <div class="form-actions">
+          <button type="button" class="quiet" id="reset-progress" data-ui="重置本科学习进度">Reset this subject’s progress</button>
+          <button type="button" class="quiet danger" id="clear-data" data-ui="清除本机学习数据">Clear on-device study data</button>
+        </div>
+      </section>
+    </dialog>
+
+    <dialog id="model-dialog" class="prompt-dialog model-dialog" aria-labelledby="model-heading">
+      <div class="dialog-heading">
+        <h2 id="model-heading" data-model-copy="title">Set up a study model</h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" data-model-aria="close" aria-label="Close model setup"></button>
+      </div>
+      <p class="model-mode decision-note" data-model-copy="simulation">Local simulation. Test keys only.</p>
+      <form id="model-form" method="dialog" autocomplete="off">
+        <label class="form-field"><span data-model-copy="provider">Provider</span>
+          <select id="model-provider" aria-describedby="model-pinned"></select>
+        </label>
+        <p id="model-pinned" class="helper" hidden></p>
+        <div id="model-credential">
+          <button id="model-example-key" type="button" class="primary" data-model-copy="sample">Test the preset</button>
+          <details id="model-manual">
+            <summary data-model-copy="manual">Enter a test key</summary>
+            <label class="form-field"><span data-model-copy="key">Test key</span>
+              <input id="model-key" type="password" autocomplete="off" maxlength="96" spellcheck="false" autocapitalize="none" aria-describedby="model-status">
+            </label>
+            <button id="model-test" class="secondary" type="submit" data-model-copy="check">Test connection</button>
+          </details>
+        </div>
+        <p id="model-status" class="model-status helper" role="status"></p>
+        <details id="model-advanced" hidden>
+          <summary data-model-copy="advanced">Advanced model settings</summary>
+          <label class="form-field"><span data-model-copy="current">Model for lesson focus</span>
+            <select id="model-override"></select>
+          </label>
+          <button id="model-reset" type="button" class="text-action" data-model-copy="restore">Restore recommended model</button>
+        </details>
+        <div class="form-actions model-exits">
+          <button id="model-continue" class="quiet" type="button" data-close data-model-copy="continue">Continue studying</button>
+          <button id="model-disconnect" class="text-action" type="button" data-model-copy="disconnect" hidden>Disconnect</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="online-dialog" class="prompt-dialog online-dialog" aria-labelledby="online-heading">
+      <div class="dialog-heading">
+        <h2 id="online-heading" data-online-label="heading">Choose what to focus on</h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" aria-label="Close online focus" data-online-label="close"></button>
+      </div>
+      <form id="online-form">
+        <div class="online-fields">
+          <label id="online-provider-field" class="form-field"><span data-online-label="provider">Provider</span><select id="online-provider"></select></label>
+          <label class="form-field"><span data-online-label="intent">Focus</span><select id="online-intent"></select></label>
+        </div>
+        <p id="online-unavailable" role="status" class="helper" hidden></p>
+        <div id="online-request">
+          <div class="online-disclosure">
+            <p id="online-recipient" class="online-recipient"></p>
+            <p id="online-disclosure-privacy" data-online-label="privacy">The service receives the subject, topic, stage, focus choice, and labels for the reviewed steps. Your question, photos, history, and profile stay here.</p>
+            <p id="online-session-role" class="helper decision-note" hidden></p>
+            <p id="online-retention" class="helper"></p>
+            <p id="online-contract" class="helper" data-online-label="contract" hidden>Local connection test.</p>
+            <details class="online-wire">
+              <summary data-online-label="exact">Review the exact request</summary>
+              <pre id="online-wire" lang="en"></pre>
+            </details>
+          </div>
+          <label id="online-consent-field" class="form-field"><span data-online-label="choose">Choose how you’re using this request</span><select id="online-consent"></select></label>
+          <p id="online-budget" class="helper" hidden></p>
+        </div>
+        <div class="form-actions">
+          <button id="online-confirm" class="primary" type="submit" data-online-label="confirm" disabled>Send once</button>
+          <button type="button" class="quiet" data-close data-online-label="cancel">Stay with local explanation</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-heading">
+      <div class="dialog-heading">
+        <h2 id="image-heading" data-ui="核对题图">Review the problem image</h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" aria-label="Close image review" data-ui-aria-label="关闭题图"></button>
+      </div>
+      <p id="photo-reimport-notice" class="helper" data-journey="reviewImportedPhoto" role="status" hidden></p>
+      <div id="photo-steps" class="photo-steps" hidden>
+        <span id="photo-select-step" data-journey="chooseOne">1. Choose one question</span>
+        <span id="photo-review-step" data-journey="checkInfo">2. Check the question</span>
+      </div>
+      <div id="photo-load-issue" class="photo-load-issue" hidden>
+        <p id="photo-load-message" role="alert"></p>
+        <div class="form-actions">
+          <button id="photo-load-album" class="secondary icon-text" type="button" data-icon="image"><span data-journey="chooseAnotherImage">Choose another image</span></button>
+          <button id="photo-load-manual" class="quiet icon-text" type="button" data-icon="edit"><span data-journey="typeInstead">Type instead</span></button>
+        </div>
+      </div>
+      <div class="image-grid">
+        <div id="image-column">
+          <p class="helper" id="crop-tip" data-ui="圈选一道题，去掉姓名、班级等身份信息。">Crop to one problem and leave out names, classes, and other personal details.</p>
+          <p class="helper crop-keys" id="crop-keys" data-journey="cropKeys">Use the arrow keys to move the selection. Hold Shift to adjust its size.</p>
+          <p class="helper scan-support decision-note" data-i18n="scanDescription"></p>
+          <div class="crop-stage" id="crop-stage" hidden>
+            <div class="crop-visual" id="crop-visual" tabindex="0" aria-describedby="crop-tip crop-keys">
+              <img id="image-preview" alt="Selected problem image" data-ui-alt="所选题图">
+              <div class="crop-box" id="crop-box" aria-hidden="true"></div>
+            </div>
+          </div>
+          <section id="worksheet-panel" class="worksheet-panel" hidden aria-labelledby="worksheet-heading">
+            <h3 id="worksheet-heading" data-worksheet="candidates">Possible questions</h3>
+            <label class="form-field"><span data-geometry="number">Question number (optional)</span>
+              <input type="text" id="worksheet-number" inputmode="numeric" maxlength="3" pattern="[0-9]{1,3}">
+            </label>
+            <button type="button" class="secondary" id="worksheet-find" data-worksheet="find">Find questions on the page</button>
+            <p id="worksheet-status" class="helper" role="status" hidden></p>
+            <div id="worksheet-candidates" class="form-actions"></div>
+            <label id="worksheet-verification" class="check-row" hidden><input type="checkbox" id="worksheet-verify-region">
+              <span id="worksheet-region-caption" data-worksheet="regionChecked">The crop includes one complete question and its own figure, if any.</span>
+            </label>
+          </section>
+          <div class="form-actions ocr-actions" id="ocr-actions">
+            <label class="form-field"><span data-ui="识别语言">Recognition language</span><select id="ocr-language" aria-describedby="ocr-language-description"><option value="eng" data-ui="英文印刷体">Printed English</option><option value="jpn" data-ui="日文印刷体">Printed Japanese (horizontal)</option></select></label>
+            <p class="helper" id="ocr-language-description"></p>
+            <button type="button" class="primary" id="start-ocr" data-ui="识别选区">Read selected area</button>
+          </div>
+          <p class="helper" id="ocr-progress" role="status" hidden></p>
+          <div id="crop-fallbacks" class="crop-fallbacks" hidden>
+            <details class="crop-detail" id="crop-detail" hidden>
+              <summary data-ui="用数值裁切">Crop by percentage</summary>
+              <div class="crop-fields">
+                <label><span data-ui="左">Left</span> <input type="number" id="crop-left" min="0" max="95" step="0.1" value="0" aria-label="Left edge of crop, percent" data-ui-aria-label="裁切左边位置百分比"></label>
+                <label><span data-ui="上">Top</span> <input type="number" id="crop-top" min="0" max="95" step="0.1" value="0" aria-label="Top edge of crop, percent" data-ui-aria-label="裁切上边位置百分比"></label>
+                <label><span data-ui="宽">Width</span> <input type="number" id="crop-width" min="5" max="100" step="0.1" value="100" aria-label="Crop width, percent" data-ui-aria-label="裁切宽度百分比"></label>
+                <label><span data-ui="高">Height</span> <input type="number" id="crop-height" min="5" max="100" step="0.1" value="100" aria-label="Crop height, percent" data-ui-aria-label="裁切高度百分比"></label>
+              </div>
+              <button class="secondary" id="apply-crop" type="button" data-worksheet="applyCrop" disabled>Apply crop</button>
+              <p class="helper" id="crop-number-status" role="status" hidden></p>
+              <button class="text-action" id="reset-crop" type="button" data-ui="还原选区">Reset selection</button>
+            </details>
+            <button type="button" class="quiet" id="worksheet-retake" data-worksheet="retake">Retake photo</button>
+          </div>
+        </div>
+        <form id="confirm-image">
+          <div class="photo-review-actions" id="photo-review-actions" hidden>
+            <button id="review-recrop" type="button" class="quiet icon-text" data-icon="edit"><span data-journey="scanAdjust">Adjust selection</span></button>
+          </div>
+          <figure id="worksheet-selected" class="worksheet-selected" hidden>
+            <figcaption data-worksheet="reviewCrop">Selected original crop</figcaption>
+            <canvas id="worksheet-selected-canvas" role="img" data-worksheet-aria="reviewCrop"></canvas>
+          </figure>
+          <p id="worksheet-crop-note" class="helper" role="status" hidden></p>
+          <dl class="photo-evidence" id="photo-evidence" hidden>
+            <div><dt data-worksheet="evidenceQuestion">Question number</dt><dd id="evidence-question"></dd></div>
+            <div><dt data-worksheet="evidenceCrop">Crop</dt><dd id="evidence-crop"></dd></div>
+            <div><dt data-worksheet="evidenceText">Problem text</dt><dd id="evidence-text"></dd></div>
+            <div><dt data-worksheet="evidenceFigure">Figure</dt><dd id="evidence-figure"></dd></div>
+          </dl>
+          <section class="photo-draft-recovery" id="photo-draft-recovery" aria-labelledby="photo-draft-heading" hidden>
+            <h3 id="photo-draft-heading" data-worksheet="draftHeading">Your earlier text</h3>
+            <p id="photo-draft-status" class="helper"></p>
+            <details>
+              <summary data-worksheet="draftView">View draft</summary>
+              <p id="photo-draft-text" dir="auto"></p>
+            </details>
+            <button type="button" class="secondary" id="photo-draft-restore" data-worksheet="draftRestore">Use in this question</button>
+          </section>
+          <div id="worksheet-diagram">
+            <label class="check-row" id="worksheet-diagram-switch"><input id="worksheet-needs-diagram" type="checkbox">
+              <span data-worksheet="diagramFlag">This question depends on its original diagram</span>
+            </label>
+            <section id="triangle-review" class="triangle-review" aria-labelledby="triangle-heading" hidden>
+              <h3 id="triangle-heading" data-worksheet="diagramTitle">Check the diagram conditions</h3>
+              <p id="triangle-status" class="helper" role="status"></p>
+              <ul id="triangle-evidence" class="triangle-evidence"></ul>
+              <div id="triangle-lengths" class="worksheet-facts" hidden>
+                <div class="triangle-leg-entry">
+                  <canvas class="triangle-leg-sample" id="triangle-leg-one-sample" role="img" hidden></canvas>
+                  <label class="form-field"><span id="triangle-leg-one-label"></span>
+                    <input id="triangle-leg-one" type="text" maxlength="16" autocomplete="off"></label>
+                </div>
+                <div class="triangle-leg-entry">
+                  <canvas class="triangle-leg-sample" id="triangle-leg-two-sample" role="img" hidden></canvas>
+                  <label class="form-field"><span id="triangle-leg-two-label"></span>
+                    <input id="triangle-leg-two" type="text" maxlength="16" autocomplete="off"></label>
+                </div>
+                <p id="triangle-leg-cue" class="helper" hidden></p>
+              </div>
+              <div class="form-actions triangle-reading-choices">
+                <button type="button" class="primary" id="triangle-student-open" aria-controls="triangle-student" aria-expanded="false" data-geometry="studentOpen" hidden>Mark a visible right angle</button>
+                <button type="button" class="quiet" id="triangle-no-square" data-journey="noSquare" hidden>There’s no right-angle square in the original</button>
+              </div>
+              <div class="form-actions triangle-recovery">
+                <button type="button" class="secondary" id="worksheet-expand-figure" data-geometry="expandFigure">Adjust crop on original</button>
+                <button type="button" class="quiet" id="worksheet-retake-figure" data-worksheet="retake">Retake photo</button>
+              </div>
+              <section id="triangle-student" class="triangle-student" aria-labelledby="triangle-student-heading" hidden>
+                <h4 id="triangle-student-heading" data-geometry="studentHeading">Check the original diagram yourself</h4>
+                <p id="triangle-student-help" class="helper" data-geometry="studentHelp">Choose the numbered corner with the printed right-angle square. If the square or a label is unreadable, adjust the crop or take another photo.</p>
+                <div id="triangle-student-photo" class="triangle-student-photo" role="group" aria-labelledby="triangle-student-help">
+                  <canvas id="triangle-student-canvas" aria-hidden="true"></canvas>
+                  <button type="button" class="triangle-corner" data-triangle-corner="0" aria-pressed="false"><span>1</span></button>
+                  <button type="button" class="triangle-corner" data-triangle-corner="1" aria-pressed="false"><span>2</span></button>
+                  <button type="button" class="triangle-corner" data-triangle-corner="2" aria-pressed="false"><span>3</span></button>
+                </div>
+                <div class="triangle-corner-choices">
+                  <button type="button" class="secondary" data-triangle-option="0" aria-pressed="false"></button>
+                  <button type="button" class="secondary" data-triangle-option="1" aria-pressed="false"></button>
+                  <button type="button" class="secondary" data-triangle-option="2" aria-pressed="false"></button>
+                </div>
+                <fieldset id="triangle-student-readings" class="triangle-student-readings" hidden>
+                  <legend data-geometry="studentReadings">Read the labels and both legs</legend>
+                  <div class="triangle-student-labels">
+                    <label class="form-field"><span id="triangle-student-label-one-caption">Corner 1 label</span>
+                      <input id="triangle-student-label-one" data-triangle-label type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+                    <label class="form-field"><span data-geometry="studentRightLabel">Right-angle label</span>
+                      <input id="triangle-student-label-right" data-triangle-label type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+                    <label class="form-field"><span id="triangle-student-label-two-caption">Corner 2 label</span>
+                      <input id="triangle-student-label-two" data-triangle-label type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+                  </div>
+                  <p class="helper" data-geometry="studentLengthHelp">Enter the two printed lengths that meet at the marked corner. Include their units if shown.</p>
+                  <div class="triangle-student-legs">
+                    <label class="form-field"><span id="triangle-student-leg-one-name"></span>
+                      <input id="triangle-student-leg-one" data-triangle-leg type="text" maxlength="16" autocomplete="off" spellcheck="false"></label>
+                    <label class="form-field"><span id="triangle-student-leg-two-name"></span>
+                      <input id="triangle-student-leg-two" data-triangle-leg type="text" maxlength="16" autocomplete="off" spellcheck="false"></label>
+                  </div>
+                  <label class="form-field"><span data-geometry="studentTargetLabel">Side asked for in the problem</span>
+                    <select id="triangle-student-target" disabled></select>
+                  </label>
+                </fieldset>
+                <button type="button" class="quiet" id="triangle-student-cannot-read" data-geometry="studentCantRead">I can’t read the square or labels</button>
+              </section>
+              <label id="triangle-verify-wrap" class="check-row" hidden><input id="triangle-verify" type="checkbox">
+                <span id="triangle-verify-caption" data-geometry="verify">I checked the square, point labels and both side lengths on this crop.</span>
+              </label>
+            </section>
+            <fieldset class="worksheet-facts" id="worksheet-facts" hidden>
+              <legend data-journey="otherDiagramDetails">Other checked diagram details</legend>
+              <p class="helper" data-worksheet="diagramInstructions">Text recognition does not read geometric marks. Enter only facts you can verify.</p>
+              <label class="form-field"><span data-worksheet="points">Point labels</span><input type="text" maxlength="160" data-diagram-fact="points"></label>
+              <label class="form-field"><span data-worksheet="angles">Angle labels and values</span><input type="text" maxlength="160" data-diagram-fact="angles"></label>
+              <label class="form-field"><span data-worksheet="rightAngle">Right-angle marks</span><input type="text" maxlength="160" data-diagram-fact="rightAngle"></label>
+              <label class="form-field"><span data-worksheet="equalSides">Equal-side marks</span><input type="text" maxlength="160" data-diagram-fact="equalSides"></label>
+              <label class="form-field"><span data-worksheet="parallel">Parallel marks</span><input type="text" maxlength="160" data-diagram-fact="parallel"></label>
+            </fieldset>
+          </div>
+          <label class="form-field"><span data-ui="可编辑题面">Problem text</span>
+            <textarea id="extracted-text" rows="7" maxlength="1600" required aria-describedby="worksheet-review-issue" placeholder="Check the recognized text or type the problem here." data-ui-placeholder="在此核对识别结果，或手动输入题目。"></textarea>
+          </label>
+          <details id="ocr-source-preview" class="photo-ocr-preview" hidden>
+            <summary data-worksheet="ocrSuggestion">View OCR suggestion</summary>
+            <p id="ocr-source-text" dir="auto"></p>
+          </details>
+          <div id="triangle-text-conflict" hidden>
+            <button type="button" class="quiet" id="triangle-original-jump" aria-controls="worksheet-selected" data-journey="seeOriginal">See original crop</button>
+          </div>
+          <p class="helper" id="worksheet-review-issue" role="alert" hidden></p>
+          <p class="helper" id="image-hint" data-ui="请核对负号、上下标、分数、单位与图轴。图形含义需要用文字补全。">Check minus signs, subscripts, exponents, fractions, units, and axis labels. Describe any relationships shown in the figure.</p>
+          <ul id="ocr-warnings" class="warning-list" hidden></ul>
+          <button class="primary" type="submit" id="image-confirm" data-ui="确认题面并继续">Confirm problem and continue</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="route-dialog" class="prompt-dialog" aria-labelledby="route-heading">
+      <div class="dialog-heading">
+        <h2 id="route-heading" data-ui="这题放在哪一科？">Which subject fits this question?</h2>
+        <button type="button" class="quiet icon-only" data-route-cancel data-icon="close" aria-label="Cancel subject change" data-ui-aria-label="取消转科"></button>
+      </div>
+      <p id="route-description"></p>
+      <blockquote id="route-text"></blockquote>
+      <div id="route-options" class="form-actions"></div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="prompt-dialog" aria-labelledby="confirm-heading">
+      <div class="dialog-heading">
+        <h2 id="confirm-heading"></h2>
+        <button type="button" class="quiet icon-only" data-close data-icon="close" aria-label="Close confirmation" data-ui-aria-label="关闭确认"></button>
+      </div>
+      <p id="confirm-description"></p>
+      <div class="form-actions">
+        <button type="button" class="quiet" data-close data-ui="返回">Back</button>
+        <button type="button" class="primary destructive" id="accept-confirm"></button>
+      </div>
+    </dialog>
+
+    <div class="sr-only" id="announce" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

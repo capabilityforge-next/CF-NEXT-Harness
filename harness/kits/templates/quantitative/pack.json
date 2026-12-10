@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "template": "quantitative",
+  "id": "__ID__",
+  "skillId": "__SKILL__",
+  "version": "0.1.0",
+  "starter": "TODO 一道条件完整、能直接解出的例题"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "required": ["schema", "template", "id", "skillId", "version", "starter"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": 1 },
+    "template": { "enum": ["quantitative"] },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,39}$" },
+    "skillId": { "enum": ["math", "physics", "chemistry", "science", "english", "japanese"] },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "starter": { "type": "string", "minLength": 4 }
+  }
+}

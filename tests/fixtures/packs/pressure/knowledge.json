@@ -1,0 +1,5 @@
+{
+  "rules": [
+    { "id": "K1", "cite": "合成测试出处", "statement": "p = F / S", "source": "合成测试数据,非正式来源", "version": "test", "license": "CC0-1.0", "requirements": ["R1"] }
+  ]
+}

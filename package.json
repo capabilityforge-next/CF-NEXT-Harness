@@ -1,0 +1,30 @@
+{
+  "name": "cf-next-harness",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "start:online": "node tools/serve.mjs --online",
+    "start:contract": "node tools/serve.mjs --contract",
+    "test": "node --test tests/*.test.mjs",
+    "tutor": "node harness/cli/tutor.mjs",
+    "verify:browser": "node tools/verify-browser.mjs",
+    "verify:mobile": "node tools/verify-mobile-release.mjs",
+    "verify:worksheet-geometry": "node tools/verify-worksheet-geometry.mjs",
+    "verify:rc2-conditions": "node tools/verify-rc2-conditions.mjs",
+    "verify:boundaries": "node tools/verify-acceptance-boundaries.mjs",
+    "verify:curriculum": "node tools/verify-curriculum.mjs",
+    "verify:curriculum-browser": "node tools/verify-curriculum-browser.mjs",
+    "verify:pwa": "node tools/verify-pwa.mjs",
+    "verify:online": "node tools/verify-online-experience.mjs",
+    "verify:unseen": "node tools/verify-unseen-curriculum.mjs",
+    "verify:student-diagram": "node tools/verify-student-diagram.mjs",
+    "verify:first-journey": "node tools/verify-first-journey.mjs",
+    "verify:closure-curriculum": "node tools/verify-closure-curriculum.mjs",
+    "verify:question-coverage": "node tools/verify-question-coverage.mjs"
+  }
+}

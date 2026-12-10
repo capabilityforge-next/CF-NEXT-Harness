@@ -1,0 +1,99 @@
+[
+  {
+    "id": "EN-A1-DID",
+    "skill": "english",
+    "level": "A1",
+    "topic": "past",
+    "intake": "text",
+    "question": "Give me a hint: “Did Ada saw two ducks?”",
+    "hintExpectation": "Have the learner identify which word already marks past time. The corrected question and the negative sentence must be withheld.",
+    "solution": "Did Ada see two ducks? Did already marks past time. Use the base form see after it.",
+    "followUps": [
+      {"text":"What is the negative form of my sentence?", "expect":"Ada did not see two ducks. Keep Ada, two ducks, and the base form."},
+      {"text":"Why is “saw” wrong after did?", "expect":"Did carries tense. Saw is viable in the simple affirmative, Ada saw two ducks."}
+    ],
+    "transfer": "Use the app's unseen past-tense variant. Select the base variant in a Did question, the ordinary past tense without did. Verify the written example and reason, not the guess alone.",
+    "boundary": "Did Ada paint the mural? is a real sentence with an unsupported verb in this bounded mode. Clarify instead of replaying see."
+  },
+  {
+    "id": "EN-A2-CONNECTOR",
+    "skill": "english",
+    "level": "A2",
+    "topic": "connectors",
+    "intake": "text",
+    "question": "Give me a hint before I rewrite: “Because the path was icy, Maya walked slowly.”",
+    "hintExpectation": "Preserve the supplied English. Separate cause and result, withhold the completed so and final because rewrites.",
+    "solution": "The path was icy is the cause. Maya walked slowly is the result. The path was icy, so Maya walked slowly.",
+    "followUps": [
+      {"text":"Rewrite my sentence with so and keep the same cause and result.", "expect":"The path was icy, so Maya walked slowly. Lead with the requested sentence and why the comma is used."},
+      {"text":"Can I put the because clause first? What happens to the comma?", "expect":"Because the path was icy, Maya walked slowly. Explain the comma following the introductory clause. Keep the case anchored to this same sentence without replaying the so form."}
+    ],
+    "transfer": "On a new cause/result pair judge what follows the blank. Choose so after a leading cause to introduce the result, or because to introduce the cause.",
+    "boundary": "Can you explain why I work so hard every day? contains intensifier so. Do not claim it connects two clauses."
+  },
+  {
+    "id": "EN-B1-NOTICE",
+    "skill": "english",
+    "level": "B1",
+    "topic": "reading",
+    "intake": "text",
+    "question": "Notice: “You may return keys through the side slot even when the office is closed.” May Ren return keys through the side slot now?",
+    "hintExpectation": "Preserve the supplied notice, prompt the learner to check its allowed action, channel and condition, and withhold the yes/no answer until intended reveal.",
+    "solution": "Yes. Returning keys via the side slot is expressly allowed even with the office closed.",
+    "followUps": [
+      {"text":"What does “even when” add?", "expect":"Permission still holds in the exception condition, the office being closed."},
+      {"text":"Can Ren collect keys through the side slot now?", "expect":"Returning is explicit. The notice supplies too little information to infer collecting is permitted."}
+    ],
+    "transfer": "Read a different notice. Compare the new question with its actual action and condition, distinguish a grant from no evidence without treating omission as prohibited.",
+    "boundary": "A new unrelated passage with no supported literal permission shape may call for clarification. No silent switch to a different text."
+  },
+  {
+    "id": "JA-START-READ",
+    "skill": "japanese",
+    "level": "beginner",
+    "topic": "kana",
+    "intake": "text",
+    "question": "Read the hiragana 「ぶた」 one kana at a time.",
+    "hintExpectation": "Give a shape or dakuten checking prompt without transliterating ぶた.",
+    "solution": "ぶ→bu (ふ with dakuten), た→ta, together buta. Do not imply romanization tests speaking ability.",
+    "followUps": [
+      {"text":"Change the first kana to 「ふ」.", "expect":"ふた → futa. Show the ぶ→ふ change and keep た as ta."},
+      {"text":"Which kana stayed the same?", "expect":"Compare ぶた and ふた in this thread. た at the second position remains."}
+    ],
+    "transfer": "Use a new marked kana from the tool's random transfer. Identify the base form and dakuten/handakuten, then choose romanization. Never count previous tokens as fresh.",
+    "boundary": "A kana pronunciation-score request needs audio we did not verify. No score or pronunciation certification."
+  },
+  {
+    "id": "JA-N5-PLACE",
+    "skill": "japanese",
+    "level": "N5",
+    "topic": "particles",
+    "intake": "confirm-corrected-import",
+    "draft": "What does で do in 「学校て手紙を書きます」?",
+    "question": "What does で do in 「学校で手紙を書きます」?",
+    "hintExpectation": "The displayed corrected sentence keeps で, the verb and the object and asks the learner to find the verb and noun–particle relationship.",
+    "solution": "学校で is where writing happens. 手紙を gives what is being written. The original Japanese is kept.",
+    "followUps": [
+      {"text":"Change the place to 公園.", "expect":"公園で手紙を書きます, with で and the other words kept."},
+      {"text":"How is 「学校にいます」 different?", "expect":"公園で still marks where an action happens. 学校に with います is the existence location; don't return a short reading task."}
+    ],
+    "transfer": "Use an unseen action-location cloze. The main verb describes an activity that happens in a place, so the independent answer is で (different scene/words).",
+    "boundary": "What does に do in 「学校で手紙を書きます」? requests a particle the supplied sentence doesn't contain. Ask for clarification without false validation."
+  },
+  {
+    "id": "JA-N4-NOTICE",
+    "skill": "japanese",
+    "level": "N4",
+    "topic": "reading",
+    "intake": "text",
+    "question": "Show me the N4 cooking class notice. Give me a hint first.",
+    "hintExpectation": "Show the reviewed Japanese notice and direct the learner to identify the group by morning/afternoon before checking the location.",
+    "solution": "People in the Wednesday afternoon cooking class should go to the community centre. The new synthetic questions below are about the app's reviewed N4 source.",
+    "followUps": [
+      {"text":"Does the class time change?", "expect":"No. Both classes run as scheduled, supported by 時間はどちらも予定どおりです。"},
+      {"text":"Where does the morning class meet?", "expect":"The usual classroom. Cite 午前のクラスはいつもの教室で行います。 and don't show the afternoon location as the answer."}
+    ],
+    "transfer": "Read one of the two different notices and choose the action/deadline only for the group the question identifies.",
+    "boundary": "Who teaches the morning class? An instructor is not named. Don't repeat the afternoon exercise or infer one."
+  }
+]

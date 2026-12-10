@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "template": "quantitative",
+  "id": "pressure",
+  "skillId": "physics",
+  "version": "0.1.0",
+  "starter": "求压强:压力 200 N,受力面积 4 m²"
+}

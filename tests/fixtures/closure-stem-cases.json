@@ -1,0 +1,146 @@
+{
+  "title":"CF NEXT STEM closure: twelve original synthetic lesson journeys",
+  "standard":"Require a method-only prompt first; revealed explanation must satisfy both the independent calculation/concept and any listed scene fields. Follow-ups keep the same session and problem revision; parameter edits retain the scene kind. No standalone scene is expected where the existing lesson is better checked in text. A separately authored transfer problem starts with a hidden answer as well. The installed-PWA checks use this fixture separately from core checks.",
+  "cases":[
+    {
+      "id":"M1","skill":"math","level":"foundation","grade":7,"topic":"linear",
+      "ask":"For y = 5x - 2, find y when x = 2.",
+      "hint":{"mustContain":["代入","乘法"],"mustNotContain":["得 y=8"]},
+      "initial":{"answer":"y=8; multiply 5×2, then subtract 2","contains":["得 y=8"],"scene":{"kind":"line","m":5,"b":-2,"focusX":2}},
+      "followups":[
+        {"ask":"Now find y at x=-0.5.","answer":"y=-4.5; same slope 5 and intercept -2","contains":["得 y=-4.5"],"scene":{"kind":"line","m":5,"b":-2,"focusX":-0.5}},
+        {"ask":"Change the intercept to 1 and keep x=-0.5.","answer":"y=-1.5; only the intercept changes","contains":["截距改变","得 y=-1.5"],"scene":{"kind":"line","m":5,"b":1,"focusX":-0.5}}
+      ],
+      "transfer":{"ask":"For y = -2x + 3, find y when x = 1.5.","answer":"y=0","contains":["得 y=0"],"scene":{"kind":"line","m":-2,"b":3,"focusX":1.5}}
+    },
+    {
+      "id":"M2","skill":"math","level":"intermediate","grade":8,"topic":"proportion",
+      "ask":"Six identical folders cost $15. At that same unit price, how much do 9 folders cost?",
+      "hint":{"mustContain":["除以","单价"],"mustNotContain":["22.5"]},
+      "initial":{"answer":"$2.50 each and $22.50 total; no fixed charge","contains":["总价 $22.5"],"scene":{"kind":"line","m":2.5,"b":0,"focusX":9}},
+      "followups":[
+        {"ask":"At that same unit price, how much do 4 folders cost?","answer":"$10, with the same unit price","contains":["总价 $10"],"scene":{"kind":"line","m":2.5,"b":0,"focusX":4}},
+        {"ask":"Change the unit price to $1.75 each. Keep 4 as the quantity.","answer":"$7, quantity still four, same zero intercept","contains":["总价 $7"],"scene":{"kind":"line","m":1.75,"b":0,"focusX":4}}
+      ],
+      "transfer":{"ask":"Eight identical markers cost $18. At that same unit price, how much do 12 markers cost?","answer":"$27 at $2.25 per marker","contains":["总价 $27"],"scene":{"kind":"line","m":2.25,"b":0,"focusX":12}}
+    },
+    {
+      "id":"M3","skill":"math","level":"advanced","grade":10,"topic":"intersection",
+      "ask":"Find the intersection of y=3x+2 and y=-x+10.",
+      "hint":{"mustContain":["相同","比较"],"mustNotContain":["(2, 8)"]},
+      "initial":{"answer":"(2, 8); equalize 3x+2 and -x+10","contains":["交点为 (2, 8)"],"scene":{"kind":"line","m":3,"b":2,"reference":{"m":-1,"b":10}}},
+      "followups":[
+        {"ask":"Change the second line slope from -1 to 1. Where do the lines intersect?","answer":"(4, 14); first line unchanged","contains":["交点为 (4, 14)"],"scene":{"kind":"line","m":3,"b":2,"reference":{"m":1,"b":10}}},
+        {"ask":"Change the second line intercept to 2. Where do the lines intersect?","answer":"(0, 2); same slopes, same intercept","contains":["交点为 (0, 2)"],"scene":{"kind":"line","m":3,"b":2,"reference":{"m":1,"b":2}}}
+      ],
+      "transfer":{"ask":"Find the intersection of y=4x-5 and y=2x+3.","answer":"(4, 11)","contains":["交点为 (4, 11)"],"scene":{"kind":"line","m":4,"b":-5,"reference":{"m":2,"b":3}}}
+    },
+    {
+      "id":"P1","skill":"physics","level":"foundation","grade":7,"topic":"motion",
+      "ask":"A cart moves with constant velocity; x0=7 m, v=-3 m/s, t=4 s. What is its position?",
+      "hint":{"mustContain":["起点","方向"],"mustNotContain":["x=-5 m"]},
+      "initial":{"answer":"x=-5 m; signed displacement -12 m added to x0=7 m","contains":["位置 x=-5 m","位移是 -12 m"],"scene":{"kind":"motion","origin":7,"velocity":-3,"time":4}},
+      "followups":[
+        {"ask":"Change t to 3 s and show the position.","answer":"x=-2 m; origin and velocity unchanged","contains":["位置 x=-2 m"],"scene":{"kind":"motion","origin":7,"velocity":-3,"time":3}},
+        {"ask":"At what time does the cart reach x=1?","answer":"t=2 s within the same 3 s interval. The point chosen on the graph must be (t=2 s, x=1 m).","contains":["x=1 m","=2 s"],"scene":{"kind":"motion","origin":7,"velocity":-3,"time":3,"cursor":2}}
+      ],
+      "transfer":{"ask":"A cart moves with constant velocity; x0=-8 m, v=+2.5 m/s, t=6 s. What is its position?","answer":"x=7 m","contains":["位置 x=7 m"],"scene":{"kind":"motion","origin":-8,"velocity":2.5,"time":6}}
+    },
+    {
+      "id":"P2","skill":"physics","level":"intermediate","grade":8,"topic":"velocity",
+      "ask":"A robot moves at constant velocity. At 2 s it is at 9 m. At 6 s it is at 1 m. Find its velocity.",
+      "hint":{"mustContain":["时刻","差"],"mustNotContain":["-2 m/s"]},
+      "initial":{"answer":"v=-2 m/s since (1−9)/(6−2)=-2; origin 13 m","contains":["位置变化 -8 m","时间差 4 s","速度是 -2 m/s"],"scene":{"kind":"motion","origin":13,"velocity":-2,"time":6}},
+      "followups":[
+        {"ask":"On the same graph, look at 4 s.","answer":"x=5 m at cursor 4 s; inferred v remains -2 m/s","contains":["位置 x=5 m"],"scene":{"kind":"motion","origin":13,"velocity":-2,"time":6,"cursor":4}},
+        {"ask":"On the same graph, look at 1 s.","answer":"x=11 m at cursor 1 s under the stated constant-velocity assumption","contains":["位置 x=11 m"],"scene":{"kind":"motion","origin":13,"velocity":-2,"time":6,"cursor":1}}
+      ],
+      "transfer":{"ask":"A cart moves with constant velocity. At 1 s it is at -3 m. At 5 s it is at 9 m. Find the velocity.","answer":"v=3 m/s from 12 m over 4 s; origin -6 m","contains":["速度是 3 m/s"],"scene":{"kind":"motion","origin":-6,"velocity":3,"time":5}}
+    },
+    {
+      "id":"P3","skill":"physics","level":"advanced","grade":10,"topic":"distance",
+      "ask":"The cart starts at x = 3 m. First leg it moves at +3 m/s for 5 s. Second leg it moves at -4 m/s for 2 s. Compare total distance and displacement.",
+      "hint":{"mustContain":["每一段","长度"],"mustNotContain":["23 m","7 m"]},
+      "initial":{"answer":"Legs +15 m, -8 m. Displacement +7 m, distance 23 m, finish x=10 m.","contains":["第一段位移 15 m，第二段位移 -8 m","总位移 7 m，总路程 23 m","终点坐标 10 m"],"scene":null},
+      "followups":[
+        {"ask":"Change the second leg duration to 5 s. How do the total distance and displacement change?","answer":"Legs +15 m, -20 m. Displacement -5 m, distance 35 m, finish x=-2 m.","contains":["总位移 -5 m，总路程 35 m","终点坐标 -2 m"],"scene":null},
+        {"ask":"Change the first leg velocity to +4 m/s. Is the total distance zero if displacement is zero?","answer":"Legs +20 m, -20 m. Displacement 0 m means returns to origin of trip, distance remains 40 m.","contains":["总位移 0 m，总路程 40 m","终点坐标 3 m"],"scene":null}
+      ],
+      "transfer":{"ask":"The cart starts at x = -2 m. First leg it moves at -2 m/s for 3 s. Second leg it moves at +5 m/s for 2 s. Compare total distance and displacement.","answer":"Displacement +4 m, distance 16 m, finish x=2 m","contains":["总位移 4 m，总路程 16 m","终点坐标 2 m"],"scene":null}
+    },
+    {
+      "id":"C1","skill":"chemistry","level":"foundation","grade":7,"topic":"atom-count",
+      "ask":"How many carbon and oxygen atoms are in 4CO2?",
+      "hint":{"mustContain":["下标","系数"],"mustNotContain":["共有 8 个"]},
+      "initial":{"answer":"4 C and 8 O atoms; each CO2 contains 1 C and 2 O.","contains":["C：每个粒子有 1 个；4 个粒子共有 4 个","O：每个粒子有 2 个；4 个粒子共有 8 个"],"scene":null},
+      "followups":[
+        {"source":"lesson","ask":"What if there are six molecules of the same formula? How many atoms of each kind are there?","answer":"6 C and 12 O atoms; composition in each CO2 stays the same","contains":["C：每个粒子有 1 个；6 个粒子共有 6 个","O：每个粒子有 2 个；6 个粒子共有 12 个"],"scene":null},
+        {"source":"lesson","ask":"What if there are two molecules of the same formula?","answer":"2 C and 4 O atoms","contains":["C：每个粒子有 1 个；2 个粒子共有 2 个","O：每个粒子有 2 个；2 个粒子共有 4 个"],"scene":null}
+      ],
+      "transfer":{"ask":"How many nitrogen and hydrogen atoms are in 5NH3?","answer":"5 N and 15 H atoms","contains":["N：每个粒子有 1 个；5 个粒子共有 5 个","H：每个粒子有 3 个；5 个粒子共有 15 个"],"scene":null}
+    },
+    {
+      "id":"C2","skill":"chemistry","level":"intermediate","grade":8,"topic":"balance",
+      "ask":"Balance Na + Cl2 → NaCl.",
+      "hint":{"mustContain":["下标","系数"],"mustNotContain":["2 Na + Cl₂ → 2 NaCl"]},
+      "initial":{"answer":"2:1:2 and counts Na 2/2, Cl 2/2","contains":["2 Na + Cl₂ → 2 NaCl","Cl 原子：左侧 2 个，右侧 2 个"],"scene":{"kind":"balance","formulas":["Na","Cl2","NaCl"],"coefficients":[2,1,2],"atomTotals":{"Na":[2,2],"Cl":[2,2]}}},
+      "followups":[
+        {"ask":"Double all the coefficients. Does it remain balanced?","answer":"4:2:4 is balanced, same species, not least ratio","contains":["4 Na + 2 Cl₂ → 4 NaCl","共同因数"],"scene":{"kind":"balance","formulas":["Na","Cl2","NaCl"],"coefficients":[4,2,4],"atomTotals":{"Na":[4,4],"Cl":[4,4]}}},
+        {"ask":"In the same equation, can I change the subscript in Cl2 to balance it instead of changing coefficients?","answer":"No; changing subscript changes the species, current coefficients and formula remain.","contains":["改下标会改变粒子","4 Na + 2 Cl₂ → 4 NaCl"],"scene":{"kind":"balance","formulas":["Na","Cl2","NaCl"],"coefficients":[4,2,4],"atomTotals":{"Na":[4,4],"Cl":[4,4]}}}
+      ],
+      "transfer":{"ask":"Balance Mg + O2 → MgO.","answer":"2:1:2, Mg 2/2, O 2/2","contains":["2 Mg + O₂ → 2 MgO"],"scene":{"kind":"balance","formulas":["Mg","O2","MgO"],"coefficients":[2,1,2],"atomTotals":{"Mg":[2,2],"O":[2,2]}}}
+    },
+    {
+      "id":"C3","skill":"chemistry","level":"advanced","grade":10,"topic":"balance",
+      "ask":"Balance CH4 + O2 → CO2 + H2O.",
+      "hint":{"mustContain":["守恒关系","最小整数"],"mustNotContain":["2 O₂"]},
+      "initial":{"answer":"1:2:1:2. C 1/1, H 4/4, O 4/4. Acknowledge oxygen occurs in both products.","contains":["CH₄ + 2 O₂ → CO₂ + 2 H₂O","2b = 2c + d"],"scene":{"kind":"balance","formulas":["CH4","O2","CO2","H2O"],"coefficients":[1,2,1,2],"atomTotals":{"C":[1,1],"H":[4,4],"O":[4,4]}}},
+      "followups":[
+        {"ask":"In the same equation, how many oxygen atoms are on each side?","answer":"Left 2×2=4. Right 1×2 + 2×1=4.","contains":["左侧 2×2=4，右侧 1×2 + 2×1=4"],"scene":{"kind":"balance","formulas":["CH4","O2","CO2","H2O"],"coefficients":[1,2,1,2],"atomTotals":{"C":[1,1],"H":[4,4],"O":[4,4]}}},
+        {"ask":"Change the coefficient of O2 to 3, then check the same equation.","answer":"An attempted edit, not a new species: O left 6, right 4, currently unbalanced.","contains":["仍有原子种类的总数不同","O 原子：左侧 6 个，右侧 4 个"],"scene":{"kind":"balance","formulas":["CH4","O2","CO2","H2O"],"coefficients":[1,3,1,2],"atomTotals":{"C":[1,1],"H":[4,4],"O":[6,4]}}}
+      ],
+      "transfer":{"ask":"Balance the abstract particle equation A2B + B2D → AB + D2.","answer":"4:2:8:1 (A 8/8; B 8/8; D 2/2).","contains":["4 A₂B + 2 B₂D → 8 AB + D₂"],"scene":{"kind":"balance","formulas":["A2B","B2D","AB","D2"],"coefficients":[4,2,8,1],"atomTotals":{"A":[8,8],"B":[8,8],"D":[2,2]}}}
+    },
+    {
+      "id":"S1","skill":"science","level":"foundation","grade":7,"topic":"evidence",
+      "ask":"Data: Birch=2.8 cm, Maple=3.4 cm, Cedar=2.7 cm. Which group has the highest recorded value?",
+      "hint":{"mustContain":["单位","记录"],"mustNotContain":["Maple"]},
+      "initial":{"answer":"Maple highest 3.4 cm; Cedar lowest 2.7 cm; range 0.7 cm. No causal claim.","contains":["Maple的观察值最大，为 3.4 cm","相差 0.7 cm"],"scene":{"kind":"evidence","labels":["Birch","Maple","Cedar"],"values":[2.8,3.4,2.7],"unit":"cm"}},
+      "followups":[
+        {"ask":"Change Cedar to 3,6 cm. Which group has the largest recorded value now?","answer":"Cedar 3.6 cm is highest. Birch 2.8 cm lowest. Range 0.8 cm.","contains":["Cedar的观察值最大，为 3.6 cm","相差 0.8 cm"],"scene":{"kind":"evidence","labels":["Birch","Maple","Cedar"],"values":[2.8,3.4,3.6],"unit":"cm"}},
+        {"ask":"Do these observations prove that light caused the difference?","answer":"Observations alone do not identify the cause. Compare groups with only light changed and independent repeats.","contains":["无法确定原因","独立样本"],"scene":{"kind":"evidence","labels":["Birch","Maple","Cedar"],"values":[2.8,3.4,3.6],"unit":"cm"}}
+      ],
+      "transfer":{"ask":"Data: Blue=5.5 cm, Green=5.5 cm, Orange=2 cm. Which groups tie for the largest recorded value?","answer":"Blue and Green tie at 5.5 cm; range 3.5 cm.","contains":["Blue、Green的观察值最大，为 5.5 cm","相差 3.5 cm"],"scene":{"kind":"evidence","labels":["Blue","Green","Orange"],"values":[5.5,5.5,2],"unit":"cm"}}
+    },
+    {
+      "id":"S2","skill":"science","level":"intermediate","grade":8,"topic":"variables",
+      "ask":"Seedling experiment. Plant A gets 4 hours of light and grew 2 cm. Plant B gets 8 hours of light and grew 5 cm. Both had the same water and soil. Which variable was changed in this comparison?",
+      "hint":{"mustContain":["改变","结果"],"mustNotContain":["多长 3 cm"]},
+      "initial":{"answer":"Light exposure is manipulated and growth measured. Soil and water are controls. Plant B grew 3 cm more; observations from two individual plants are insufficient to generalize.","contains":["改变的条件是光照","浇水量、土壤","Plant B比Plant A多长 3 cm","需要重复"],"scene":null},
+      "followups":[
+        {"ask":"What if Plant B also got more water? Would this still be a fair comparison?","answer":"No: water and light both change; cannot isolate the effect of light.","contains":["浇水量也不同","无法分开两者的影响"],"scene":null},
+        {"ask":"To repeat this experiment, what should we keep the same?","answer":"Hold water, soil, variety, initial height and observation period fixed; vary light and use replicated independent samples.","contains":["只改变光照","浇水量、土壤","多份独立样本"],"scene":null}
+      ],
+      "transfer":{"ask":"I want a fair comparison of paper airplane wing widths. What should I measure, and what conditions should I keep the same?","answer":"Vary wing width, measure flight distance, keep paper, release, initial height and room conditions fair.","contains":["改变翼宽","测量飞行距离","起飞高度"],"scene":null}
+    },
+    {
+      "id":"S3","skill":"science","level":"advanced","grade":10,"topic":"genetics",
+      "ask":"For pea flower color, B is dominant purple and b is recessive white. In the simple model with Bb × bb, what is the chance of a white flower?",
+      "hint":{"mustContain":["各取一份","组合"],"mustNotContain":["白花概率 2/4"]},
+      "initial":{"answer":"White 2/4=1/2, purple 2/4. Each cell is one equally likely outcome, not an exact four-plant quota.","contains":["紫花概率 2/4，白花概率 2/4","四格不保证"],"scene":{"kind":"genetics","parents":["Bb","bb"]}},
+      "followups":[
+        {"ask":"Change the first parent to BB. What is the chance of a white flower now?","answer":"BB×bb yields all Bb; white probability 0.","contains":["紫花概率 4/4，白花概率 0/4"],"scene":{"kind":"genetics","parents":["BB","bb"]}},
+        {"ask":"Change the first parent to bb. What is the chance of a white flower now?","answer":"bb×bb yields all bb; white probability 1.","contains":["紫花概率 0/4，白花概率 4/4"],"scene":{"kind":"genetics","parents":["bb","bb"]}}
+      ],
+      "transfer":{"ask":"For pea flower color, B is dominant purple and b is recessive white. In the simple model with Bb × Bb, what is the chance of a white flower?","answer":"White 1/4, purple 3/4.","contains":["紫花概率 3/4，白花概率 1/4"],"scene":{"kind":"genetics","parents":["Bb","Bb"]}}
+    }
+  ],
+  "controls":[
+    {"id":"NEG-M1","afterCase":"M1","ask":"Now find y at x=1..5.","expect":"Must not solve a truncated value or lose the already verified line. Ask for a complete value of x."},
+    {"id":"NEG-M2","afterCase":"M1","ask":"Question one: Find y for y=3x-4 at x=2. Question two: Find y for y=-2x+1 at x=5.","expect":"Query which problem to solve; do not make an intersection or replace the active verified scene."},
+    {"id":"NEG-P1","afterCase":"P1","ask":"On the same graph, change v to -4,5 m/s.","expect":"Either consume the whole decimal and update correctly or ask for the full velocity. Never truncate to -4 or verify the old velocity as the requested change."},
+    {"id":"NEG-C1","afterCase":"C3","ask":"Change the coefficient of O2 to 2.5, then check the same equation.","expect":"Ask for a whole-number coefficient; leave the previously verified scene unchanged."},
+    {"id":"NEG-S1","afterCase":"S1","ask":"Change Cedar to 2, cm. Which group has the largest recorded value?","expect":"Ask to correct the reading and preserve both previous values and winner on reload."},
+    {"id":"NEG-S2","standalone":{"skill":"science","grade":8},"ask":"Two seedlings are compared. Which group finished with the greatest growth?","expect":"Request measurements; do not substitute the example plot or invent group names."}
+  ]
+}

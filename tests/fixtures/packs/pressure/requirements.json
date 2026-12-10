@@ -1,0 +1,8 @@
+{
+  "userWords": "合成测试需求:讲固体压强,缺条件要问",
+  "requirements": [
+    { "id": "R1", "type": "rule", "text": "压强等于压力除以受力面积" },
+    { "id": "R2", "type": "behavior", "text": "缺条件或单位不符时先提问" },
+    { "id": "R3", "type": "behavior", "text": "液体压强不在范围内" }
+  ]
+}

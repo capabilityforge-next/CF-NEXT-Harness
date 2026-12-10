@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "required": ["userWords", "requirements"],
+  "additionalProperties": false,
+  "properties": {
+    "userWords": { "type": "string", "minLength": 4 },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^R\\d+$" },
+          "type": { "enum": ["rule", "behavior"] },
+          "text": { "type": "string", "minLength": 4 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    { "id": "solve-zh", "kind": "solve", "requirements": ["R1"], "text": "求压强:压力 600 N,受力面积 3 m²", "answer": "200 Pa" },
+    { "id": "solve-en", "kind": "solve", "requirements": ["R1"], "text": "Find the pressure: force 90 N, area 4 m2", "answer": "22.5 Pa" },
+    { "id": "missing", "kind": "clarify", "requirements": ["R2"], "text": "求压强:压力 600 N" },
+    { "id": "unit", "kind": "clarify", "requirements": ["R2"], "text": "求压强:压力 600 N,受力面积 30 cm²" },
+    { "id": "liquid", "kind": "out-of-scope", "requirements": ["R3"], "text": "水下 2 米处的液体压强是多少?" }
+  ]
+}

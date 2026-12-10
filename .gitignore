@@ -1,0 +1,32 @@
+# Verification output: screenshots, results JSON, provider receipts, release ZIPs
+# (tools/verify-*.mjs, tools/ocr/verify-*.mjs, tools/package-release.py)
+/artifacts/
+
+# Temporary browser profiles and scratch files (tools/chromium.mjs, tools/ocr/prepare-assets.mjs)
+.tmp/
+*.zip.tmp
+
+# Static site exports, if written inside the repository
+/cf-next-static-*/
+
+# Secrets: provider keys are injected through the process environment only
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 课包验证报告
+/packs/*/qa/

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: npm test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  browser:
+    name: npm test with Chrome
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Layout checks render Chinese, Japanese and Korean interface text.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Browser tests
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          # The runner is disposable; its kernel may block Chrome's user-namespace sandbox.
+          CF_NEXT_CHROME_NO_SANDBOX: '1'
+          CF_NEXT_TEST_SCENES_IN_CHROME: '1'
+          CF_NEXT_TEST_READINESS_IN_CHROME: '1'
+          CF_NEXT_TEST_TEACHING_STEPS_IN_CHROME: '1'
+        run: npm test
+      - name: Online contract journey
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          CF_NEXT_CHROME_NO_SANDBOX: '1'
+        run: npm run verify:online
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence
+          path: artifacts/
+          if-no-files-found: ignore

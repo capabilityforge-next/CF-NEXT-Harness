@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "template": "quantitative",
+  "id": "density",
+  "skillId": "physics",
+  "version": "0.1.0",
+  "starter": "一个物体的质量是 54 g,体积是 20 cm³,求它的密度。"
+}

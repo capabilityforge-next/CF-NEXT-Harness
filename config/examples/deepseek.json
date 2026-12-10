@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "keyEnv": "DEEPSEEK_API_KEY",
+      "keyPattern": "^sk-(?!or-|proj-)[!-~]{1,4093}$",
+      "model": "deepseek-flash",
+      "resolvedModels": [
+        "deepseek-flash",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "route": "official",
+      "retention": "provider-policy",
+      "promptPerMillionUsd": 0.3,
+      "outputPerMillionUsd": 1.2,
+      "maxTokens": 128,
+      "responseFormat": "json_object",
+      "requestExtras": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "headers": {},
+      "costField": "estimated",
+      "checks": {
+        "rejectReasoningContent": true
+      },
+      "disclosure": {
+        "en": "DeepSeek processes this request under its API terms.",
+        "es": "DeepSeek procesa la solicitud según las condiciones de su API.",
+        "zh-Hans": "DeepSeek 按其 API 条款处理这次请求。",
+        "zh-Hant": "DeepSeek 依其 API 條款處理這筆請求。",
+        "ja": "DeepSeek が API の利用条件に従い、このリクエストを処理します。",
+        "ko": "DeepSeek는 API 약관에 따라 이 요청을 처리합니다."
+      }
+    }
+  ]
+}

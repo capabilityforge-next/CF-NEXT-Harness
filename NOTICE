@@ -1,0 +1,13 @@
+CF NEXT Harness
+Copyright 2026 LIANGAN AIテクノロジ一株式会社
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product bundles third-party software in web/assets/ocr/, including
+Tesseract.js, tesseract.js-core (Tesseract, Leptonica, libjpeg, libpng,
+libtiff, libwebp, giflib, zlib, openlibm, musl, Emscripten, LLVM runtime
+libraries) and the tessdata_fast English and Japanese language data.
+Each component remains under its own license. The full license and notice
+texts are in web/assets/ocr/licenses/, and web/ocr/assets.json records the
+exact source, revision, license and SHA-256 of every bundled file.
+A summary table is in docs/DEPENDENCIES.md.

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "keyEnv": "DEEPSEEK_API_KEY",
+      "keyPattern": "^sk-(?!or-|proj-)[!-~]{1,4093}$",
+      "model": "deepseek-flash",
+      "resolvedModels": [
+        "deepseek-flash",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "route": "official",
+      "retention": "provider-policy",
+      "promptPerMillionUsd": 0.3,
+      "outputPerMillionUsd": 1.2,
+      "maxTokens": 128,
+      "responseFormat": "json_object",
+      "requestExtras": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "headers": {},
+      "costField": "estimated",
+      "checks": {
+        "rejectReasoningContent": true
+      },
+      "disclosure": {
+        "en": "DeepSeek processes this request under its API terms.",
+        "es": "DeepSeek procesa la solicitud según las condiciones de su API.",
+        "zh-Hans": "DeepSeek 按其 API 条款处理这次请求。",
+        "zh-Hant": "DeepSeek 依其 API 條款處理這筆請求。",
+        "ja": "DeepSeek が API の利用条件に従い、このリクエストを処理します。",
+        "ko": "DeepSeek는 API 약관에 따라 이 요청을 처리합니다."
+      }
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "keyPattern": "^sk-or-v1-[A-Za-z0-9._-]{1,4080}$",
+      "model": "liquid/lfm-3-1.7b",
+      "resolvedModels": [
+        "liquid/lfm-3-1.7b",
+        "liquid/lfm-3-1.7b-20261106"
+      ],
+      "route": "liquid",
+      "retention": "may-retain-and-train",
+      "promptPerMillionUsd": 0.08,
+      "outputPerMillionUsd": 0.2,
+      "maxTokens": 2400,
+      "responseFormat": "json_schema",
+      "requestExtras": {
+        "temperature": 0,
+        "reasoning": {
+          "exclude": true
+        },
+        "provider": {
+          "only": [
+            "liquid"
+          ],
+          "allow_fallbacks": false,
+          "require_parameters": true,
+          "data_collection": "allow",
+          "max_price": {
+            "prompt": "0.08",
+            "completion": "0.2",
+            "request": "0"
+          }
+        }
+      },
+      "headers": {
+        "X-OpenRouter-Cache": "false",
+        "X-OpenRouter-Metadata": "enabled"
+      },
+      "costField": "reported",
+      "checks": {
+        "upstreamProvider": "liquid",
+        "rejectByok": true,
+        "rejectResponseHeaders": [
+          "x-openrouter-cache-status"
+        ]
+      },
+      "disclosure": {
+        "en": "OpenRouter sends this request to Liquid AI. Liquid AI may retain it and use it for training.",
+        "es": "OpenRouter envía esta solicitud a Liquid AI, que puede conservarla y usarla para entrenamiento.",
+        "zh-Hans": "OpenRouter 会把这次请求转给 Liquid AI。Liquid AI 可能保留请求并用于训练。",
+        "zh-Hant": "OpenRouter 會把這筆請求交給 Liquid AI。Liquid AI 可能保留並用於訓練。",
+        "ja": "OpenRouter はこのリクエストを Liquid AI に送ります。Liquid AI は内容を保存し、学習に使うことがあります。",
+        "ko": "OpenRouter는 이 요청을 Liquid AI에 전달합니다. Liquid AI가 요청을 보관하고 학습에 사용할 수 있습니다."
+      }
+    }
+  ]
+}
