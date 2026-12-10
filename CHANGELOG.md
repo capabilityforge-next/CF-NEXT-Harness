@@ -19,7 +19,7 @@ First open-source release. It is derived from the internal release candidate 1.5
 - The model-setup simulation uses two fictional services, Example A and Example B, on reserved `.invalid` hosts.
 - Browser tooling finds Chrome or Chromium on macOS, Linux and Windows, and honours `CHROME_PATH`.
 - The README is now in English.
-- The internal handoff documents became `docs/MAINTAINING.zh-CN.md`, and machine-specific wording was removed from the docs and verification scripts.
+- Internal handoff documents were removed, as was machine-specific wording in the docs and verification scripts.
 
 ### Removed
 

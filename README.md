@@ -86,7 +86,7 @@ Open the address it prints (`http://127.0.0.1:8787/`). On macOS and Linux, `./ST
 
 - The server listens only on `127.0.0.1`.
 - Learning records are stored per browser and per address, so keep using the same port.
-- For phones, deploy behind your own HTTPS origin, or export a static site with `node tools/export-static.mjs ../cf-next-static-0.1.0` and host it at the root of an HTTPS origin. See [deployment](docs/deployment.zh-CN.md) (Chinese).
+- For phones, deploy behind your own HTTPS origin, or export a static site with `node tools/export-static.mjs ../cf-next-static-0.1.0` and host it at the root of an HTTPS origin. See [deployment](docs/deployment.md).
 
 </details>
 
