@@ -2,7 +2,7 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). While the version is 0.x, the configuration format and HTTP interfaces may still change.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-10
 
 First open-source release. It is derived from the internal release candidate 1.5.0-rc.89, and its packages and SHA-256 files do not match those of that candidate.
 
