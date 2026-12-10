@@ -18,7 +18,7 @@ First open-source release. It is derived from the internal release candidate 1.5
 - The two-step synthetic trial uses one command for every provider: `--synthetic` with `CF_NEXT_SYNTHETIC_LIVE=1` and `CF_NEXT_SYNTHETIC_PROVIDER`. Synthetic requests now include the provider's configured `requestExtras` and `headers`.
 - The model-setup simulation uses two fictional services, Example A and Example B, on reserved `.invalid` hosts.
 - Browser tooling finds Chrome or Chromium on macOS, Linux and Windows, and honours `CHROME_PATH`.
-- The English README is now `README.md`. The Chinese README moved to `README.zh-CN.md`.
+- The README is now in English.
 - The internal handoff documents became `docs/MAINTAINING.zh-CN.md`, and machine-specific wording was removed from the docs and verification scripts.
 
 ### Removed

@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 def release_files(workspace):
-    for path in ("package.json", "README.md", "README.zh-CN.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
+    for path in ("package.json", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
                  "CODE_OF_CONDUCT.md", "AGENTS.md", "LICENSE", "NOTICE", "START.command", ".gitignore", ".github/workflows/ci.yml"):
         candidate = workspace / path
         if candidate.is_symlink():

@@ -1,7 +1,5 @@
 <div align="center">
 
-English · [简体中文](README.zh-CN.md)
-
 <img src="web/icon.svg" width="96" height="96" alt="CF NEXT Harness logo">
 
 <h1>CF NEXT Harness</h1>
