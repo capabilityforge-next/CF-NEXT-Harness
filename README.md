@@ -121,7 +121,7 @@ npm run tutor -- unregister <id>               # remove it, keeping the source
 | `no-leak` | The hint does not contain the answer |
 | `determinism` | Same input, same result |
 
-**Passing the checks does not mean the lesson is right or teaches well.** A person still has to review the formula, its source and the wording. There is currently one template, for numeric questions with two known quantities and one result; packs have no diagrams yet. Details: [harness guide](harness/README.md) (Chinese) · [pack API](harness/kits/pack-api.md).
+**Passing the checks does not mean the lesson is right or teaches well.** A person still has to review the formula, its source and the wording. There is currently one template, for numeric questions with two known quantities and one result; packs have no diagrams yet. Details: [harness guide](harness/README.md) · [pack API](harness/kits/pack-api.md).
 
 ## What's Inside
 
@@ -132,7 +132,7 @@ npm run tutor -- unregister <id>               # remove it, keeping the source
 | [`harness/`](harness/README.md) | The `tutor` CLI, schemas, templates, checks and assistant skills |
 | [`packs/`](packs/) | Lesson pack sources |
 | [`tools/`](tools/) | Launcher, static export, packaging and browser verification |
-| [`docs/`](docs/) | Design, deployment and acceptance notes (mostly Chinese) |
+| [`docs/`](docs/) | Deployment, provider, OCR and device-check notes |
 
 ## Optional Online Re-ranking
 
@@ -142,7 +142,7 @@ Online mode is **off** unless the operator turns it on, and the code names no mo
 CF_NEXT_PROVIDERS_CONFIG=config/examples/deepseek.json DEEPSEEK_API_KEY=… npm run start:online
 ```
 
-Inject keys from your secret manager rather than the shell history. See [provider configuration](docs/provider-config.md) and the [provider contract](docs/provider-contract.md) (Chinese).
+Inject keys from your secret manager rather than the shell history. See [provider configuration](docs/provider-config.md) and the [provider contract](docs/provider-contract.md).
 
 ## Testing and Platforms
 

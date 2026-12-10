@@ -619,7 +619,7 @@ function practiceFeedback(exercise, spec, language, hint) {
   return { text: exercise.feedback, lang: hans };
 }
 
-// 课包练习自带六语行,顺序同 pack API。
+// Pack practice carries its own six-language rows, in pack API order.
 function packSpec(copy) {
   const byLocale = row => row && Object.fromEntries(
     ['en', 'es', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].map((id, index) => [id, row[index]]));

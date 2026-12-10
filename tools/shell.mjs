@@ -29,7 +29,7 @@ export async function collectShell(root) {
   }
 
   await walk(root, '/');
-  if (!paths.includes('/index.html')) throw new Error('找不到 CF NEXT 工作台入口。');
+  if (!paths.includes('/index.html')) throw new Error('CF NEXT workbench entry point not found.');
   paths.sort();
   const files = new Map(await Promise.all(paths.map(async (path) => [
     path, await readFile(join(root, path)),

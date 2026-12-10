@@ -1,47 +1,46 @@
-# CF NEXT Harness 手机 PWA 复验
+# CF NEXT Harness Phone PWA Checks
 
-使用可信的 HTTPS 地址，在一台实体 iPhone 的 Safari 和一台实体 Android 手机的 Chrome 中分别验收。证书须由两台设备正常信任。交付中的 Node 服务只监听测试机的回环地址。手机上的 localhost 指向手机自身。当前尚未在真机与 HTTPS 环境完成验收。测试机的本地试验使用 Chrome 隔离配置，覆盖普通标签页和实际安装后的独立窗口。命令为 `node tools/verify-pwa.mjs`，结果和截图默认写入 `artifacts/pwa-acceptance/`，可用 `CF_NEXT_PWA_EVIDENCE_DIR` 指定本轮独立证据目录。将 `CF_NEXT_PWA_PREVIOUS_RELEASE` 指向可信的旧版解包目录，可额外验证两个实际发布包的同源升级、回滚和记录读取。
+Using a trusted HTTPS address, run these separately in Safari on a physical iPhone and in Chrome on a physical Android phone. Both devices must trust the certificate normally. The bundled Node server listens only on the loopback address of the machine it runs on, and `localhost` on a phone means the phone itself. **These checks have not yet been completed on real devices over HTTPS.** Local trials used an isolated Chrome profile, covering a normal tab and an installed standalone window. The command is `node tools/verify-pwa.mjs`; results and screenshots go to `artifacts/pwa-acceptance/` by default, or to the directory in `CF_NEXT_PWA_EVIDENCE_DIR`. Point `CF_NEXT_PWA_PREVIOUS_RELEASE` at a trusted unpacked older version to also check same-origin upgrade, rollback and record reading between two real release packages.
 
-## 安装
+## Installation
 
-1. 普通浏览器第一次连线打开工作台。设备或浏览器首选语言可选日语或西班牙语，检查工作台第一次仍显示英语。切至另一界面语言并重新打开，核对选择持久化、学科和水平设置独立、已键入文本保留。
-2. iPhone Safari 打开页面菜单和“分享”，选“添加到主屏幕”，确认“作为网页 App 打开”开启后添加。iOS 26 和 iPadOS 26 默认开启这个选项。关闭它会创建一个在浏览器打开的书签。通过主屏幕上的 CF NEXT 图标在线打开一次，等待设备设置显示离线就绪。 [Apple iPhone 指南](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios) · [WebKit 说明](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#every-site-can-be-a-web-app-on-ios-and-ipados)
-3. Android Chrome 从菜单选择安装网页应用，或使用站内的安装入口。选择浏览器提供的“安装”，并通过应用图标启动独立窗口。在设备设置核对已安装状态。图标在系统遮罩下保留书页和琥珀色折线，名称显示 CF NEXT。Android 系统可询问是否接受已安装名称更新。 [Chrome Android 网页应用指南](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en)
-4. 在浏览器和独立 App 各记录一张首屏和一张设备状态的截图，同时记下设备、系统、浏览器版本、CSS 宽度和测试日期。至少选约 360 和 390 CSS 像素的实体设备组合。标签页与安装窗口分别记录结果。
+1. Open the workbench online in a normal browser for the first time. With the device or browser set to prefer Japanese or Spanish, check that the first visit still shows English. Switch to another interface language and reopen: the choice should persist, subject and level settings should be independent of it, and typed text should be kept.
+2. In iPhone Safari, open the page menu and Share, choose Add to Home Screen, make sure Open as Web App is on, and add it. iOS 26 and iPadOS 26 turn this on by default; turning it off creates a bookmark that opens in the browser. Open the app once online from the CF NEXT icon on the Home Screen and wait for device setup to show that offline use is ready. [Apple iPhone guide](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios) · [WebKit notes](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#every-site-can-be-a-web-app-on-ios-and-ipados)
+3. In Android Chrome, install the web app from the menu or the in-site install entry, and launch the standalone window from its icon. Check the installed state in device setup. Under the system mask the icon keeps the pages and the amber line, and the name reads CF NEXT. Android may ask whether to accept an update to the installed name. [Chrome Android web app guide](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en)
+4. Take one screenshot of the first screen and one of device status in both the browser and the standalone app, and note device, OS, browser version, CSS width and test date. Use at least a combination of physical devices around 360 and 390 CSS pixels wide. Record tab and installed window results separately.
 
-## iPhone 的 Safari 旧进度和新 App 离线续学
+## Old Safari Progress and Offline Study in the New App (iPhone)
 
-WebKit 从 iOS 17.2 起可在创建主屏幕 App 时复制 Cookie。CF NEXT 的学习记录、语言偏好和离线缓存保存在浏览器存储容器里。Safari 旧进度留在 Safari。从主屏幕开始学习后，App 内的新进度单独保存。 [WebKit 对安装时存储的说明](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/#web-apps)
+From iOS 17.2, WebKit can copy cookies when creating a Home Screen app. CF NEXT keeps learning records, language preference and offline cache in the browser's storage container. Old progress stays in Safari; new progress made after starting from the Home Screen is saved separately in the app. [WebKit on storage at install](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/#web-apps)
 
-1. 在 Safari 标签页在线打开同一私有地址。切到西班牙语或日语，在数学提问 `Find y for x=4 in y=2x+1.`，查看解释后追问 `Keep the intercept. Set the slope to -0.5 at x=4.`。把滑轨移到 `x = 1.5`，记下 `y = 0.25`、当前界面语言与原题。保存后返回主页，确认继续学习能打开该图。
-2. 在设备设置确认安装提示用当前界面语言说明 Safari 旧进度所在位置。沿安装步骤创建主屏幕 App，首次使用图标在线打开。检查 App 已独立打开，等待离线就绪。记录新 App 中没有 Safari 旧题的位置，随后在 App 内建立另一条合成学习记录，例如 `Find y for x=2 in y=3x+2.`。核对 `x = 2 · y = 8`。需要离线扫描时，也在新 App 内首次加载要用的 OCR 语言包。
-3. 返回原 Safari 标签页，从继续学习确认原题、界面语言和 `x = 1.5 · y = 0.25` 仍可恢复。分别保留两处学习界面的截图，标明 Safari 或主屏幕 App。
-4. 开启飞行模式并确认 Wi-Fi 已关闭。在应用切换器强关主屏幕 App，再从 CF NEXT 图标打开。核对新 App 恢复第二道题与 `x = 2 · y = 8`，并能继续本地练习。开放联网后复查原 Safari 标签页的第一道题。
+1. Open the same private address online in a Safari tab. Switch to Spanish or Japanese, ask `Find y for x=4 in y=2x+1.` in mathematics, view the explanation, then follow up with `Keep the intercept. Set the slope to -0.5 at x=4.`. Move the slider to `x = 1.5` and note `y = 0.25`, the interface language and the original question. Save, go back to the home page and confirm that continuing opens that figure.
+2. In device setup, confirm that the install note explains in the current interface language where the old Safari progress is. Create the Home Screen app following the steps and open it online from the icon the first time. Check that it opens standalone and wait for offline ready. Note that the old Safari question is not in the new app, then create another synthetic record in the app, such as `Find y for x=2 in y=3x+2.`, and check `x = 2 · y = 8`. If you need offline scanning, also load the OCR language for the first time inside the new app.
+3. Go back to the original Safari tab and confirm that the original question, interface language and `x = 1.5 · y = 0.25` can still be restored. Keep a screenshot of each, labelled Safari or Home Screen app.
+4. Turn on airplane mode and confirm Wi-Fi is off. Force-quit the Home Screen app from the app switcher and reopen it from the CF NEXT icon. Check that it restores the second question and `x = 2 · y = 8`, and that local practice still works. Go back online and check the first question in the original Safari tab.
 
-## 同一会话走通
+## One Session End to End
 
-| 步骤 | 通过条件 |
+| Step | Pass condition |
 | --- | --- |
-| 提问 | 从首页点「我的题」输入框，软键盘出现后输入区和发送键可触达。输入 `Find y for x=4 in y=2x+1.`，进入解释后图板显示 9。 |
-| 两次追问 | 先问 `Keep the intercept. Set the slope to -0.5 at x=4.`，确认读数为 −1，再问 `Now read the graph at x=2.`，确认读数为 0。原图轴留在原位，读数和最新回合同区，回看上一问可区分当时的图值。 |
-| 读图与反馈 | 用触控拖动 x 后核对同步读数，连接外置键盘检查方向键，再开启系统减动效复查。进练习，核对首次作答前后显示、提示与独立作答标识，检查键盘遮挡、横屏、窄屏换行和底部安全区。 |
-| 相机和相册 | 分别拍摄和选择同一张原创实验题卡。题卡含印刷公式及合成的无关标识，用裁切去掉标识。再选一张模糊、缺负号或上下标的实验照片。确认用户检查并编辑识别文本后才继续；试取消、中途切 App、禁止相机权限，文字入口仍可用。 |
-| 断网二开 | 在线打开以后确认离线就绪，首次分别使用所需英文和日文 OCR 语言包。开启飞行模式并确认 Wi-Fi 已关，强关独立 App，从图标重新打开；核对题面、当前图参数与练习反馈，继续本地学习。复查已加载过的 OCR 和未缓存语言包的手动录入路径。冷代码路径用独立测试配置记录预期的首次断网不可用。 |
-| 连接中断 | 在一次已保存的解释后切断所用私有端点，确认已保存题面、图、练习反馈可读，主线继续使用本地课包。切断整机网络时离线提示出现，恢复网络后撤下。必要时在自己的试验路由上验证人工触发的 503。 |
-| 后台回收 | 记录恢复前题面和 slider 值，切到别的应用，分别从系统多任务切回及强关重开。检查精确恢复。另用全新配置验证系统清除站点数据后如何重新开始。 |
-| 学科与语言 | 切物理或日语，确认数学上下文和图库状态隔离。切换界面语言时保留用户正文和数学符号。日语练习保持日文原句及日文上下文，复查西班牙语长标签和韩、日字符的断行。 |
-| 可选在线提示 | 无密钥时使用讲解、图板和练习。只有沙盒提供者可用时才验显式确认，用成人同意或内建演示流程核对将发送的信息。关闭确认窗时没有模型请求。发起合成数据请求后，关闭网络并重新打开，核对本地原题和图仍可用，在线服务状态按实际连接更新。 |
+| Ask | Tap the "My question" input on the home page; with the keyboard open, the input area and send button are reachable. Enter `Find y for x=4 in y=2x+1.`; the figure shows 9 in the explanation. |
+| Two follow-ups | Ask `Keep the intercept. Set the slope to -0.5 at x=4.` and confirm the reading is −1, then ask `Now read the graph at x=2.` and confirm it is 0. The axes stay put, the reading sits with the latest turn, and looking back at the previous question shows its values. |
+| Figure and feedback | Drag x by touch and check the readings stay in sync, check arrow keys with an external keyboard, then repeat with reduced motion on. Start practice, check what is shown before and after the first answer and the hint and independent-answer labels, and check keyboard overlap, landscape, narrow-screen wrapping and the bottom safe area. |
+| Camera and photo library | Photograph and also pick the same original test card. It has a printed formula and a synthetic unrelated mark; crop the mark out. Then pick a test photo that is blurred or missing a minus sign or superscript. Confirm the user must check and edit the recognised text before continuing. Try cancelling, switching apps midway and denying camera permission; text entry still works. |
+| Offline reopen | After opening online, confirm offline ready and use the English and Japanese OCR languages once each. Turn on airplane mode with Wi-Fi off, force-quit the standalone app and reopen from the icon. Check the question, current figure parameters and practice feedback, and keep studying locally. Recheck OCR with a loaded language and manual entry for an uncached one. For the cold code path, use a separate test profile to record the expected first-visit offline failure. |
+| Lost connection | After a saved explanation, cut the private endpoint. Confirm the saved question, figure and practice feedback are readable and study continues with local lessons. Cutting the whole device network shows the offline notice, which goes away when the network returns. If needed, check a manually triggered 503 on your own test route. |
+| Background eviction | Note the question and slider value, switch to another app, then return from multitasking and also force-quit and reopen. Check exact restoration. Separately, with a fresh profile, check how to start over after the system clears site data. |
+| Subjects and languages | Switch to physics or Japanese and confirm mathematics context and figures are isolated. Switching interface language keeps the user's text and mathematical symbols. Japanese practice keeps the Japanese sentence and context; check line breaking of long Spanish labels and Korean and Japanese characters. |
+| Optional online hint | Without a key, use explanations, figures and practice. Check explicit confirmation only if a sandbox provider is available, using adult consent or the built-in demo to verify what will be sent. Closing the confirmation makes no model request. After sending a synthetic request, go offline and reopen: the local question and figure still work, and online status reflects the real connection. |
 
-以上每一步使用合成练习或原创题卡。用于留证的截图只含验收内容。课堂语音、图像、个人身份和历史没有验收用途。
+Use synthetic exercises or original cards for every step. Screenshots kept as evidence contain only test content. Classroom audio, images, personal identity and history have no place in these checks.
 
-## 版本更新与恢复
+## Updates and Recovery
 
-- 每次启动服务时固定当前安装包的应用壳，给 HTML、脚本、样式、各语言清单、图标等文件计算 SHA‑256。服务工作线程逐份校验后缓存完整版本。缓存缺失时，仅接受能够与当前版哈希相符的同源响应。OCR 文件独立按资产版本缓存，第一次识别时加载。
-- 正常替换私有测试地址所服务的版本，分别留一个旧标签页和旧 App 窗口。新版本若未缓存完整或字节不匹配，旧工作台继续读原版本。新版本就绪时，关掉该站点的全部标签页和已安装 App 窗口，再重新打开；确认界面版本、图和历史一致。首次安装需要一次完整的联网载入。 [Chrome 服务工作线程生命周期](https://web.dev/articles/service-worker-lifecycle)
-- 如需恢复旧版，在同一个私有 HTTPS 来源重新提供上一个完整包。联网完成安装检查，关闭该站点的全部窗口，再打开核对旧版和本地记录。检查旧版和新版的学习数据结构兼容，再使用回滚。不同协议、域名、端口或独立存储容器有自己的数据；低存储空间、隐私模式或站点数据清除也会影响留存。
-- 0.2.0 的实际回滚用两版都支持的一次函数和保存记录验证。新版单价图等后增场景请用 1.0.0 续学，旧版只读取自身可校验的图形格式。
-- 安装清单的六种语言共用一个应用 ID 和启动路径。新的安装名称由浏览器读取当前清单，已安装快捷方式的显示名称受系统选择及更新机制影响。 [Chrome 安装清单](https://web.dev/articles/add-manifest)
+- Each time the server starts it fixes the app shell of the installed package and computes SHA-256 for HTML, scripts, styles, language manifests, icons and other files. The service worker verifies each file before caching the complete version. When the cache is missing something, it only accepts a same-origin response matching the current version's hash. OCR files are cached separately by asset version and loaded on first recognition.
+- Replace the version served at the private test address as you normally would, leaving one old tab and one old app window open. If the new version is not fully cached or the bytes do not match, the old workbench keeps reading the old version. When the new version is ready, close every tab and installed window for the site and reopen; confirm that version, figure and history are consistent. The first install needs one complete online load. [Chrome service worker lifecycle](https://web.dev/articles/service-worker-lifecycle)
+- To restore an old version, serve the previous complete package again from the same private HTTPS origin. Let it finish installing online, close every window for the site, then reopen and check the old version and local records. Check that the learning data structures of the old and new versions are compatible before rolling back. A different scheme, domain, port or storage container has its own data; low storage, private mode or clearing site data also affect what is kept.
+- The manifests for all six languages share one app ID and start path. The browser reads the current manifest for the name of a new install; the name of an installed shortcut depends on system choices and update behaviour. [Chrome web app manifest](https://web.dev/articles/add-manifest)
 
-## 证据记录
+## Recording Evidence
 
-分别为 Safari 标签页、iPhone 主屏幕 App、Chrome 标签页和 Android 已安装 App 记录通过、失败或阻塞。每条记录写明源码包版本与 SHA-256、设备型号、系统与浏览器版本、界面语言、CSS 宽度、在线及断网步骤、预期与实际、合成内容截图。更新和回滚使用同一私有地址和两份预先校验的完整包；记录切换前后题面、滑轨读数与生效版本。记录到实际错误时附上对应步骤或错误码即可。截图和日志只包含合成验收内容。
+Record pass, fail or blocked separately for the Safari tab, the iPhone Home Screen app, the Chrome tab and the installed Android app. Each record gives the package version and SHA-256, device model, OS and browser versions, interface language, CSS width, online and offline steps, expected and actual results, and screenshots of synthetic content. Use the same private address and two complete, pre-verified packages for update and rollback; record the question, slider reading and active version before and after switching. When something actually fails, attaching the step or error code is enough. Screenshots and logs contain only synthetic test content.

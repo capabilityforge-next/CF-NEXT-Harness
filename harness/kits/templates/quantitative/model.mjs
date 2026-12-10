@@ -1,15 +1,15 @@
-// 本课题的数量关系:两个已知量求一个结果。lesson.mjs 通常不用改。
+// This topic's quantities: two known values give one result. lesson.mjs usually needs no change.
 export default {
-  // 题面里出现这些词才认作本课题。要窄,否则会抢走别的题。
-  keywords: /TODO课题关键词/iu,
-  // 沾边但不回答的问法。
-  outOfScope: /TODO超范围词/iu,
-  // unit 是显示用的单位;also 列同一单位的其他写法(不是别的单位,这里不做换算)。
-  first: { names: ['TODO量一'], unit: 'TODO单位一', also: [] },
-  second: { names: ['TODO量二'], unit: 'TODO单位二', also: [] },
-  result: { unit: 'TODO结果单位', also: [] },
-  solve: (first, second) => first / second, // TODO 换成本课题的算式
-  // 变式的已知量。选能得到有限小数(不超过三位)的组合。
+  // A question belongs to this topic only if it contains these words. Keep them narrow, or it will take over other questions.
+  keywords: /TODO_TOPIC_KEYWORDS/iu,
+  // Related phrasings that are not answered.
+  outOfScope: /TODO_OUT_OF_SCOPE_WORDS/iu,
+  // unit is the displayed unit; also lists other spellings of the same unit (not other units: no conversion here).
+  first: { names: ['TODO quantity one'], unit: 'TODO unit one', also: [] },
+  second: { names: ['TODO quantity two'], unit: 'TODO unit two', also: [] },
+  result: { unit: 'TODO result unit', also: [] },
+  solve: (first, second) => first / second, // TODO replace with this topic's formula
+  // Known values for variants. Choose combinations that give at most three decimal places.
   practice: random => {
     const second = random(2, 20);
     return { first: second * random(2, 9), second };

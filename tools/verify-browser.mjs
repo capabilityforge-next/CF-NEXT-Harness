@@ -61,7 +61,7 @@ async function main() {
   const manifest = await fetch(origin + '/manifest.webmanifest').then((response) => response.json());
   assert.equal(manifest.display, 'standalone');
   await desktop.screenshot(join(artifacts, '01-desktop-workbench.png'));
-  pass('首次载入、六科入口、PWA 清单与服务工作线程', metrics);
+  pass('First load, six subject entries, PWA manifest and service worker', metrics);
 
   await select(desktop, 'math', 'linear');
   // Opening a topic shows its worked example (y = 2x + 1); a message in that session is a follow-up on that graph.
@@ -85,7 +85,7 @@ async function main() {
   }));
   assert.ok(graph.sameSvg && graph.sameAxis && graph.hasOriginalTurn, '追问应复用同一图及轴并保留话题。');
   await desktop.screenshot(join(artifacts, '02-math-follow-up.png'));
-  pass('同话题两轮追问，保留截距和图轴并重算读数', graph);
+  pass('Two follow-ups on one topic keep the intercept and axes and recompute readings', graph);
 
   await desktop.click('#new-exercise');
   await desktop.waitFor(() => !document.querySelector('#exercise-panel').hidden && document.querySelector('#exercise-prompt').innerText.trim());
@@ -95,12 +95,12 @@ async function main() {
   await desktop.type('#exercise-reason', '合成验收：测试独立首答与反馈。');
   await desktop.click('#submit-exercise');
   await desktop.waitFor(() => document.querySelector('#exercise-feedback').innerText.trim().length > 0);
-  pass('独立变式先作答，提交后才显示反馈', { prompt });
+  pass('New variant is answered first; feedback appears only after submitting', { prompt });
 
   await select(desktop, 'physics', 'motion');
   assert.equal(await desktop.evaluate(() => document.querySelector('#thread').textContent.includes('保持截距')), false);
   await desktop.waitFor(() => document.querySelector('#scene [data-kind="motion"]'));
-  pass('切到物理后学科上下文隔离');
+  pass('Subject context is isolated after switching to physics');
 
   for (const [subject, topic, expectedKind] of [
     ['chemistry', 'balance', 'balance'],
@@ -112,7 +112,7 @@ async function main() {
     if (expectedKind) await desktop.waitFor((kind) => document.querySelector('#scene [data-kind="' + kind + '"]') != null, [expectedKind]);
     await desktop.click('#new-exercise');
     await desktop.waitFor(() => !document.querySelector('#exercise-panel').hidden && document.querySelector('#exercise-prompt').innerText.trim());
-    pass(subject + ' 课题和独立练习');
+    pass(subject + ' topic and independent practice');
   }
 
   await desktop.click('#history-button');
@@ -120,7 +120,7 @@ async function main() {
   await desktop.evaluate(() => {
     const buttons = [...document.querySelectorAll('#history-list [data-session]')];
     const match = buttons.find((button) => /Math|Linear/.test(button.textContent));
-    if (!match) throw new Error('历史中未找到数学话题。');
+    if (!match) throw new Error('Mathematics topic not found in history.');
     match.click();
   });
   await desktop.waitFor(() => !document.querySelector('#history-dialog').open && document.querySelector('#thread').textContent.includes('保持截距'));
@@ -147,10 +147,10 @@ async function main() {
     const scene = document.querySelector('#scene [data-kind="line"]');
     return scene && /(?:-|−)7\b/.test(scene.innerText);
   });
-  pass('干扰题图经本地 OCR，人工纠正确认后解释新条件');
+  pass('Noisy question image goes through local OCR, is corrected by hand and explained with the new condition');
   const absentPosts = desktop.events.requests.filter((item) => item.path.startsWith('/api/') && item.method !== 'GET');
   assert.deepEqual(absentPosts, []);
-  pass('正常学科任务没有 API POST 或外部 HTTP 资源');
+  pass('Normal study makes no API POST and loads no external HTTP resources');
 
   await desktop.offline(true);
   await desktop.call('Page.reload');
@@ -164,7 +164,7 @@ async function main() {
   });
   await desktop.waitFor(() => document.querySelector('#thread').textContent.includes('已人工核对'));
   await desktop.screenshot(join(artifacts, '04-offline-resume.png'));
-  pass('关闭 Chromium 网络后重载应用并续学同一题面');
+  pass('App reloads with Chromium offline and resumes the same question');
 
   const mobileWidth = await openBrowser({ workspace, width: 390, height: 844, reducedMotion: true });
   pages.push(mobileWidth);
@@ -193,13 +193,13 @@ async function main() {
   const next = await mobileWidth.evaluate(() => Number(document.querySelector('#scene input[type="range"]').value));
   assert.ok(next > atStart, '键盘右键须移动滑轨。');
   await mobileWidth.screenshot(join(artifacts, '06-narrow-study.png'));
-  pass('390px 桌面 Chromium 视口、减动效与图上键盘输入', narrow);
+  pass('390px desktop Chromium viewport, reduced motion and keyboard input on the figure', narrow);
 
   const errors = pages.flatMap((page) => page.events.errors);
   assert.deepEqual(errors, []);
   const outside = pages.flatMap((page) => page.events.requests).filter((item) => item.origin !== origin);
   assert.deepEqual(outside, []);
-  pass('两种视口无应用控制台错误、无跨源请求');
+  pass('No console errors or cross-origin requests at either viewport');
 }
 
 try {

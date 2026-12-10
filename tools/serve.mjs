@@ -98,14 +98,14 @@ export async function identifyLocalEntry(port, expected) {
 
 function portGuidance(port, status) {
   const address = 'http://127.0.0.1:' + port + '/';
-  if (status === 'reuse') return 'CF NEXT Harness 已经在运行。请继续使用 ' + address;
-  const context = status === 'other-edition' ? '该地址已有另一版 CF NEXT Harness。' : '该端口已被使用，未能确认是 CF NEXT Harness。';
-  if (address !== learningAddress) return context + ' 请选用另一个明确空闲的测试端口。' +
-    '\n测试地址有独立记录。日常学习请继续使用原地址。';
+  if (status === 'reuse') return 'CF NEXT Harness is already running. Keep using ' + address;
+  const context = status === 'other-edition' ? 'Another version of CF NEXT Harness is at this address.' : 'This port is in use, and it could not be confirmed to be CF NEXT Harness.';
+  if (address !== learningAddress) return context + ' Choose another test port that you know is free.' +
+    '\nTest addresses keep separate records. For everyday study, keep using the original address.';
   const next = status === 'other-edition'
-    ? '可先在原地址继续学习。升级时退出你先前打开的 CF NEXT 启动窗口，再用新版启动原地址。'
-    : '请先确认占用的是哪个服务。原有学习记录仍在原地址与浏览器。';
-  return context + ' ' + next + '\n若只想试跑，可显式用 ./START.command --qa <空闲端口>。测试地址不会带入原有记录。';
+    ? 'You can keep studying at the original address. To upgrade, close the CF NEXT launch window you opened earlier, then start the new version at the same address.'
+    : 'First check which service is using it. Your learning records remain with the original address and browser.';
+  return context + ' ' + next + '\nTo just try it out, use ./START.command --qa <free port>. A test address does not carry over your records.';
 }
 
 export async function createAppServer({ mode = 'disabled', tutorOptions = {}, webRoot = ROOT } = {}) {
@@ -119,22 +119,22 @@ export async function createAppServer({ mode = 'disabled', tutorOptions = {}, we
     headers(res);
     try {
       if (!/^(localhost|127\.0\.0\.1)(:\d{1,5})?$/i.test(req.headers.host || '')) {
-        send(res, 403, '此实例仅用于本机访问。');
+        send(res, 403, 'This instance only accepts local access.');
         return;
       }
       if (req.headers['sec-fetch-site'] === 'cross-site') {
-        send(res, 403, '仅允许同源访问。');
+        send(res, 403, 'Only same-origin access is allowed.');
         return;
       }
       const url = new URL(req.url, 'http://cfnext.invalid');
       const pathname = decodeURIComponent(url.pathname);
       if (pathname.startsWith('/api/')) {
         res.setHeader('Cache-Control', 'no-store');
-        if (!(await tutor(req, res))) send(res, 404, '接口不存在。');
+        if (!(await tutor(req, res))) send(res, 404, 'No such endpoint.');
         return;
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') {
-        send(res, 405, '静态资源只读。');
+        send(res, 405, 'Static files are read-only.');
         return;
       }
       if (pathname === entryPath) {
@@ -149,12 +149,12 @@ export async function createAppServer({ mode = 'disabled', tutorOptions = {}, we
       }
       const target = pathname === '/' ? '/index.html' : pathname;
       if (!/^\/[A-Za-z0-9._/-]+$/.test(target) || target.split('/').some((part) => part.startsWith('.'))) {
-        send(res, 404, '资源不存在。');
+        send(res, 404, 'Not found.');
         return;
       }
       const type = TYPES[extname(target)];
       if (!type) {
-        send(res, 404, '资源不存在。');
+        send(res, 404, 'Not found.');
         return;
       }
       const shellFile = files.get(pathname);
@@ -168,7 +168,7 @@ export async function createAppServer({ mode = 'disabled', tutorOptions = {}, we
         return;
       }
       if (!target.startsWith('/assets/')) {
-        send(res, 404, '资源不存在。');
+        send(res, 404, 'Not found.');
         return;
       }
       const requested = resolve(root, '.' + target);
@@ -178,19 +178,19 @@ export async function createAppServer({ mode = 'disabled', tutorOptions = {}, we
         file = await realpath(requested);
         const pathFromRoot = relative(root, file);
         if (!pathFromRoot || isAbsolute(pathFromRoot) || pathFromRoot.startsWith('..')) {
-          send(res, 404, '资源不存在。');
+          send(res, 404, 'Not found.');
           return;
         }
         info = await lstat(file);
       } catch (error) {
         if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
-          send(res, 404, '资源不存在。');
+          send(res, 404, 'Not found.');
           return;
         }
         throw error;
       }
       if (!info.isFile()) {
-        send(res, 404, '资源不存在。');
+        send(res, 404, 'Not found.');
         return;
       }
       res.writeHead(200, {
@@ -208,7 +208,7 @@ export async function createAppServer({ mode = 'disabled', tutorOptions = {}, we
       }
     } catch {
       if (res.headersSent) res.destroy();
-      else send(res, 400, '请求无法处理。');
+      else send(res, 400, 'The request could not be handled.');
     }
   });
   server.cfNextEntry = identity;
@@ -223,23 +223,23 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const synthetic = args.includes('--synthetic');
   const online = args.includes('--online');
   if (!Number.isInteger(port) || port < 0 || port > 65535 || [contract, synthetic, online].filter(Boolean).length > 1) {
-    throw new Error('启动参数无效。');
+    throw new Error('Invalid start arguments.');
   }
   const mode = online ? 'online' : contract ? 'mock' : synthetic ? 'synthetic' : 'disabled';
   // Providers, endpoints and models come from the operator's configuration file.
   // Each entry names the environment variable that holds its credential.
   const configured = () => {
     const file = process.env.CF_NEXT_PROVIDERS_CONFIG;
-    if (!file) throw new Error('联网或合成试验需要用 CF_NEXT_PROVIDERS_CONFIG 指定提供方配置文件。');
+    if (!file) throw new Error('Online and synthetic modes need a provider configuration file named by CF_NEXT_PROVIDERS_CONFIG.');
     return readProviderConfig(file);
   };
   let tutorOptions = {};
   if (synthetic) {
-    if (process.env.CF_NEXT_SYNTHETIC_LIVE !== '1') throw new Error('合成上游试验未启用(需要 CF_NEXT_SYNTHETIC_LIVE=1)。');
+    if (process.env.CF_NEXT_SYNTHETIC_LIVE !== '1') throw new Error('The synthetic upstream trial is not enabled (set CF_NEXT_SYNTHETIC_LIVE=1).');
     const id = process.env.CF_NEXT_SYNTHETIC_PROVIDER;
     const entries = configured().filter(({ descriptor }) => descriptor.id === id);
     const [syntheticProvider] = credentialedProviders(entries, process.env, { consume: true });
-    if (!syntheticProvider) throw new Error('合成试验需要 CF_NEXT_SYNTHETIC_PROVIDER 指向一个已配置且有凭据的提供方。');
+    if (!syntheticProvider) throw new Error('The synthetic trial needs CF_NEXT_SYNTHETIC_PROVIDER to name a configured provider that has credentials.');
     tutorOptions = { allowSyntheticLive: true, syntheticProvider };
   } else if (online) {
     tutorOptions = {
@@ -255,7 +255,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const server = await createAppServer({ mode, tutorOptions });
   server.once('error', async (error) => {
     if (error.code !== 'EADDRINUSE') {
-      process.stderr.write('CF NEXT Harness 启动失败 (' + (error.code ?? 'unknown') + ')。\n');
+      process.stderr.write('CF NEXT Harness failed to start (' + (error.code ?? 'unknown') + ').\n');
       process.exitCode = 1;
       return;
     }

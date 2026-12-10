@@ -34,7 +34,7 @@ const levels = {
 function practiceVariants() {
   const results = new Map();
   for (const skill of Object.values(SKILLS)) {
-    // 课包练习的译文随 session.exercise.copy 走,由课包测试覆盖。
+    // Pack practice translations travel with session.exercise.copy and are covered by the pack tests.
     for (const topic of skill.topics.filter(({ id }) => !packs.get(skill.id, id))) {
       for (const settings of levels[skill.id]) {
         for (let index = 0; index < 50; index += 1) {

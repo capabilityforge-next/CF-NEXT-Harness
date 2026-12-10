@@ -1,20 +1,20 @@
-# 依赖、权利和许可建议
+# Dependencies, Rights and Licensing
 
-原创程序按仓库根目录的 Apache-2.0 许可发布，版权声明见 [NOTICE](../NOTICE)。该许可证允许再分发、修改，并包含明确专利许可。原创课程、练习、SVG、图标(`web/icon*`、`web/apple-touch-icon.png`)和专用合成题图随源码发布，适用同一许可。数据入库应登记来源、权利和用途，真实未成年人资料不作为测试或训练内容。
+The original program is released under the Apache-2.0 license at the repository root; the copyright notice is in [NOTICE](../NOTICE). The license permits redistribution and modification and includes an express patent grant. The original lessons, exercises, SVG, icons (`web/icon*`, `web/apple-touch-icon.png`) and purpose-made synthetic question images ship with the source under the same license. Record the source, rights and purpose of any data you add. Real data from minors is not used for testing or training.
 
-| 内容 | 许可、来源和落地 |
+| Item | License, source and use |
 | --- | --- |
-| OCR | 第三方 Tesseract.js、WASM core 和固定版本官方英日 traineddata 位于 `web/assets/ocr`。逐项出处和摘要见 [OCR 可复验记录](ocr-intake.md)，保留 `web/assets/ocr/licenses` 所有通知。 |
-| 界面、图形和题材 | 将早期原型的线性图/位置图、原子计数、遗传四格和表图同步移植到可随会话更新的受限 SVG 组件。图形、代码、课包和图标为本次工程所写，使用系统字体。MotionBook 的参考范围是滑轨定位、键盘步进和重放的手感。 [Graph slider 示例](https://github.com/blueberrycongee/motionbook/tree/main/examples/graph-slider) |
-| 运行环境 | Node.js 22+ 的内建 HTTP、文件、测试 API，以及浏览器 DOM、Fetch、SVG、Service Worker 与 WebAssembly。常规运行无需第三方包管理器下载。开发验收使用本机已安装的 Chromium。 |
-| DeepSeek 官方与 OpenRouter | 可选的服务端提供者。接口访问权和费用适用各方条款。随包交付独立适配器及本地契约测试。 |
-| 本地语言模型 | 当前交付没有嵌入本地 LLM 权重。早期候选和浏览器研究与源包独立，不能据此推断端侧模型可用或获得其分发许可。 |
+| OCR | Third-party Tesseract.js, the WASM core and pinned official English and Japanese traineddata are in `web/assets/ocr`. Sources and digests are in the [OCR notes](ocr-intake.md). Keep all notices in `web/assets/ocr/licenses`. |
+| Interface, figures and content | The line and position graphs, atom counts, genetics squares and tables from an early prototype were ported to restricted SVG components that update with the session. Figures, code, lessons and icons were written for this project and use system fonts. MotionBook was a reference for the feel of slider positioning, keyboard stepping and replay. [Graph slider example](https://github.com/blueberrycongee/motionbook/tree/main/examples/graph-slider) |
+| Runtime | The built-in HTTP, file and test APIs of Node.js 22+, plus the browser's DOM, Fetch, SVG, Service Worker and WebAssembly. Normal use needs no package-manager downloads. Development checks use a locally installed Chromium. |
+| Online providers | Optional, and configured by the operator (examples in `config/examples/`). Access and fees are subject to each provider's terms. |
+| Local language models | No local LLM weights are included. |
 
-## 随包第三方组件
+## Bundled Third-Party Components
 
-以下清单由 `web/ocr/assets.json` 生成，该文件同时记录每个文件的下载地址与 SHA-256。完整许可与通知正文在 `web/assets/ocr/licenses/`。界面不随包任何字体，使用系统字体。
+This list is generated from `web/ocr/assets.json`, which also records each file's download URL and SHA-256. Full license and notice texts are in `web/assets/ocr/licenses/`. No fonts are bundled; the interface uses system fonts.
 
-| 组件 | 版本 | 许可证 | 随包文件(位于 `web/assets/ocr/`) |
+| Component | Version | License | Bundled files (in `web/assets/ocr/`) |
 | --- | --- | --- | --- |
 | tesseract.js | 7.0.0 | Apache-2.0 | `worker.min.js`, `worker.min.js.LICENSE.txt`, `licenses/tesseract.js-LICENSE.txt` |
 | tesseract.js-core | 7.0.0 | Apache-2.0 with listed third-party notices | `tesseract-core-lstm.wasm.js`, `licenses/tesseract.js-core-LICENSE.txt` |
@@ -46,5 +46,4 @@
 | libcxxabi | 09f52557f0d4 | Apache-2.0 WITH LLVM-exception | `licenses/libcxxabi.txt` |
 | libtiff | b51bb1571232 | libtiff | `licenses/libtiff.txt` |
 
-法定许可正文见 [LICENSE](../LICENSE)。版权保留和第三方归属不因替换适配器而变化。
-
+The full license text is in [LICENSE](../LICENSE). Replacing an adapter does not change copyright or third-party attribution.

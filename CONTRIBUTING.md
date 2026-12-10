@@ -31,7 +31,7 @@ Run the `verify:*` script that matches the area you changed; see `package.json`.
 3. Make sure `npm test` passes. Mention which `verify:*` scripts you ran.
 4. Update the documentation and add a line under `Unreleased` in `CHANGELOG.md` when behaviour changes.
 
-Documentation is mostly in Chinese for now. English or Chinese are both fine in issues and pull requests.
+Documentation is in English. English or Chinese are both fine in issues and pull requests.
 
 ## License
 

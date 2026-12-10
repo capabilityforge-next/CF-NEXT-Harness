@@ -13,7 +13,7 @@ test('all six original skills start supported, have practice and withhold solved
   assert.deepEqual(Object.keys(SKILLS), skills);
   assert.equal(getSkill('__proto__'), null);
   assert.equal(getSkill('astronomy'), null);
-  // 课包课题另由 tests/tutor-cli.test.mjs 按课包检查项审核。
+  // Pack topics are reviewed separately by the pack checks in tests/tutor-cli.test.mjs.
   const builtIn = (skillId) => SKILLS[skillId].topics.filter(({ id }) => !packs.get(skillId, id));
   assert.equal(skills.flatMap(builtIn).length, 17);
   for (const skillId of skills) {

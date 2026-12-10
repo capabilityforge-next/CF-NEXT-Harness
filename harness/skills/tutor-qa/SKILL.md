@@ -1,13 +1,13 @@
 ---
 name: tutor-qa
-description: 验证、注册、实测课包并如实交付。
+description: Verify, register and try out a lesson pack, then report honestly.
 ---
 
-# 验证与交付
+# Verify and Hand Over
 
-1. `npm run tutor -- verify <id>`。从上往下修;`contract` 不过时其余检查不运行。
-2. 失败时改课包,不改检查项。认为检查本身错了,停下来说明。
-3. 自己再试几句检查项没覆盖的说法(换语序、换语言、多给一个无关的量、问相反方向),看是否有错答。错答比多问一句严重。把发现的问题补成 `cases.json` 用例。
-4. 全部通过后 `npm run tutor -- register <id>`,再跑 `npm test`。
-5. 在运行时走一遍:提示 → 展开 → 改一个条件追问 → 练习。能开浏览器就在 390 px 宽下看,不能就写脚本调用 `web/core/harness.mjs` 的 `createHarness`(`ask`、`explain`、`startPractice`、`submitPractice`),并注明没看界面。`createHarness({ storage })` 的 `storage` 是带 `getItem`、`setItem`、`removeItem` 的对象;当前会话是 `getState().sessions` 里 `id === activeId` 的那个。可照抄 `harness/checks/context.mjs` 的 `open`。
-6. 按 `AGENTS.md` 的「交付时说清楚」写结果。没做的写没做。
+1. `npm run tutor -- verify <id>`. Fix from the top down; the other checks do not run until `contract` passes.
+2. When a check fails, change the pack, not the check. If you think the check itself is wrong, stop and explain.
+3. Try a few phrasings the checks do not cover (different word order, another language, an extra unrelated quantity, the reverse question) and look for wrong answers. A wrong answer is worse than one extra question. Add whatever you find to `cases.json`.
+4. Once everything passes, run `npm run tutor -- register <id>`, then `npm test`.
+5. Walk through it at runtime: hint → expand → follow up by changing one condition → practice. If you can open a browser, look at it 390 px wide. If not, write a script that calls `createHarness` in `web/core/harness.mjs` (`ask`, `explain`, `startPractice`, `submitPractice`), and say that you did not see the interface. The `storage` in `createHarness({ storage })` is an object with `getItem`, `setItem` and `removeItem`; the current session is the one in `getState().sessions` with `id === activeId`. You can copy `open` from `harness/checks/context.mjs`.
+6. Report the results as described under "What to Report at Handover" in `AGENTS.md`. Say what you did not do.

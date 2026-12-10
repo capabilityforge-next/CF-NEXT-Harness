@@ -1,7 +1,7 @@
 {
   "cases": [
-    { "id": "solve-1", "kind": "solve", "requirements": ["R1"], "text": "TODO 完整题面", "answer": "TODO 手算的结果和单位" },
-    { "id": "clarify-1", "kind": "clarify", "requirements": ["R2"], "text": "TODO 少一个条件的题面" },
-    { "id": "scope-1", "kind": "out-of-scope", "requirements": ["R3"], "text": "TODO 沾边但本课包不该回答的问法" }
+    { "id": "solve-1", "kind": "solve", "requirements": ["R1"], "text": "TODO a question with all its conditions", "answer": "TODO hand-worked result and unit" },
+    { "id": "clarify-1", "kind": "clarify", "requirements": ["R2"], "text": "TODO a question with one condition missing" },
+    { "id": "scope-1", "kind": "out-of-scope", "requirements": ["R3"], "text": "TODO a related question this pack should not answer" }
   ]
 }

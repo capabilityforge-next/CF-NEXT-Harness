@@ -10,7 +10,7 @@ import { PACKS } from '../web/packs/registry.mjs';
 import { createPackSet, derivePack, practicePack } from '../web/packs/adapter.mjs';
 import fake from './fixtures/packs/fake-density.mjs';
 
-// 注册表是静态导入。测试复制一份 web/,只替换复制件里的注册表。
+// The registry is a static import. The test copies web/ and replaces the registry in the copy only.
 let root;
 let app;
 let learning;

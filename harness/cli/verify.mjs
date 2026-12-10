@@ -18,7 +18,7 @@ async function attempt(check) {
     const problems = await check();
     return { status: problems.length ? 'fail' : 'pass', problems };
   } catch (error) {
-    return { status: 'fail', problems: [`检查本身出错: ${error.message}`] };
+    return { status: 'fail', problems: [`the check itself failed: ${error.message}`] };
   }
 }
 
@@ -29,17 +29,17 @@ export async function spec(directory) {
 }
 
 export async function verify({ root, id, only, write = true }) {
-  if (only && !CHECKS.includes(only)) throw new Error(`--only 可选: ${CHECKS.join(' | ')}`);
+  if (only && !CHECKS.includes(only)) throw new Error(`--only accepts: ${CHECKS.join(' | ')}`);
   const directory = packDirectory(root, id);
-  await access(directory).catch(() => { throw new Error(`没有 packs/${id}。先运行 tutor init。`); });
+  await access(directory).catch(() => { throw new Error(`packs/${id} does not exist. Run tutor init first.`); });
   const results = {};
   const shape = await attempt(() => contract({ directory }));
   if (!only || only === 'contract') results.contract = shape;
   if (!only || only === 'spec') results.spec = await attempt(() => spec(directory));
   const wanted = Object.keys(RUNTIME).filter(name => !only || only === name);
-  // 课包没填完时运行检查只会刷出噪音,先修格式。
+  // Running checks on an unfinished pack only produces noise, so fix the format first.
   let context;
-  let blocked = shape.status === 'pass' ? null : '先修好 contract 再运行';
+  let blocked = shape.status === 'pass' ? null : 'fix contract first';
   if (wanted.length && !blocked) {
     try {
       context = await openContext({ root, directory });

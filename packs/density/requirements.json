@@ -1,9 +1,9 @@
 {
   "userWords": "1,你找公开许可资料,2,测试\n「1 保持,2 接受,3 保留",
   "requirements": [
-    { "id": "R1", "type": "rule", "text": "密度 ρ = m / V:已知一个物体的质量和体积,求密度。纯数值,不用图示。" },
-    { "id": "R2", "type": "rule", "text": "负责人已确认:面向初中;质量用 g,体积用 cm³ 或 mL,密度写作 g/cm³;不做单位换算(mL 与 cm³ 数值相同,直接接受)。" },
-    { "id": "R3", "type": "behavior", "text": "负责人已确认:缺质量或体积、单位不是 g 和 cm³(或 mL)、数值不是正数时先提问,不猜、不换算、不沿用旧数值顶替。" },
-    { "id": "R4", "type": "behavior", "text": "负责人已确认:问浮沉、反求质量或体积不回答;比较多个物体、单位换算、其他含义的「密度」同样不回答。" }
+    { "id": "R1", "type": "rule", "text": "Density ρ = m / V: given the mass and volume of an object, find its density. Numbers only, no diagram." },
+    { "id": "R2", "type": "rule", "text": "Confirmed by the requester: for middle school; mass in g, volume in cm³ or mL, density written as g/cm³; no unit conversion (mL and cm³ have the same value and are accepted directly)." },
+    { "id": "R3", "type": "behavior", "text": "Confirmed by the requester: ask first when mass or volume is missing, the units are not g and cm³ (or mL), or a value is not positive. Do not guess, convert or substitute old values." },
+    { "id": "R4", "type": "behavior", "text": "Confirmed by the requester: do not answer questions about floating or sinking, or solving for mass or volume; likewise comparing several objects, unit conversion and other meanings of density." }
   ]
 }

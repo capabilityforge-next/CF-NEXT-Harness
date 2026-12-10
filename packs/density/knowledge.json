@@ -3,28 +3,28 @@
     {
       "id": "K1",
       "cite": "NIST SP 811 (2008), §8.6.7. doi:10.6028/NIST.SP.811e2008",
-      "statement": "质量密度(简称密度)ρ 是物质的质量除以它的体积:ρ = m / V。",
-      "source": "NIST Special Publication 811 (A. Thompson, B. N. Taylor), Guide for the Use of the International System of Units (SI), 第 8.6.7 节 Mass density; density, https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8 , DOI 10.6028/NIST.SP.811e2008",
-      "version": "2008 版;网页标注 Updated August 18, 2025;读取日期 2026-12-08",
-      "license": "NIST 许可页(https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications , Updated November 5, 2026)Technical Series 一节:NIST 雇员作品在美国不受版权保护;境外权利保留,但在 NIST 可主张权利的范围内授予公众非独占、永久、免费、全球的转载和演绎权利;要求按推荐格式引用并附 Republished courtesy of the National Institute of Standards and Technology;部分出版物含第三方内容,可能另受版权保护。本课包只记录公式事实,不转载原文。",
+      "statement": "Mass density (density for short) ρ is the mass of a substance divided by its volume: ρ = m / V.",
+      "source": "NIST Special Publication 811 (A. Thompson, B. N. Taylor), Guide for the Use of the International System of Units (SI), section 8.6.7 Mass density; density, https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8 , DOI 10.6028/NIST.SP.811e2008",
+      "version": "2008 edition; page marked Updated August 18, 2025; read 2026-12-08",
+      "license": "NIST licensing page (https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications , Updated November 5, 2026), Technical Series section: works by NIST employees are not subject to copyright in the United States; foreign rights are reserved, but to the extent NIST may assert them it grants the public a non-exclusive, perpetual, royalty-free, worldwide right to reprint and make derivative works; it asks for citation in the recommended format with Republished courtesy of the National Institute of Standards and Technology; some publications contain third-party material that may be protected separately. This pack records only the formula as a fact and reprints no text.",
       "requirements": ["R1"]
     },
     {
       "id": "K2",
       "cite": "NIST SP 811 (2008), §6.1.6. doi:10.6028/NIST.SP.811e2008",
-      "statement": "由单位相除得到的单位,其符号可用斜线表示,所以质量用 g、体积用 cm³ 时,密度单位写作 g/cm³。",
-      "source": "NIST Special Publication 811 第 6.1.6 节 Unit symbols obtained by division, https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-6-rules-and-style-conventions-printing-and-using , DOI 10.6028/NIST.SP.811e2008",
-      "version": "2008 版;网页标注 Updated December 8, 2025;读取日期 2026-12-08",
-      "license": "同 K1:NIST Technical Series 许可(美国境内无版权;境外授予免费的转载和演绎权利,需署名引用;第三方内容除外)。只记录事实。",
+      "statement": "A unit formed by dividing units may be written with a solidus, so with mass in g and volume in cm³ the unit of density is written g/cm³.",
+      "source": "NIST Special Publication 811 section 6.1.6 Unit symbols obtained by division, https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-6-rules-and-style-conventions-printing-and-using , DOI 10.6028/NIST.SP.811e2008",
+      "version": "2008 edition; page marked Updated December 8, 2025; read 2026-12-08",
+      "license": "Same as K1: NIST Technical Series license (no copyright in the United States; elsewhere a royalty-free right to reprint and adapt, with attribution; third-party material excluded). Only facts are recorded.",
       "requirements": ["R2"]
     },
     {
       "id": "K3",
       "cite": "NIST SP 811 (2008), §5.1.1 Table 6. doi:10.6028/NIST.SP.811e2008",
-      "statement": "1 L = 1 dm³,因此 1 mL = 1 cm³。",
-      "source": "NIST Special Publication 811 第 5.1.1 节表 6, https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si",
-      "version": "2008 版;网页标注 Updated December 8, 2025;读取日期 2026-12-08",
-      "license": "同 K1:NIST Technical Series 许可,需署名引用。只记录事实。",
+      "statement": "1 L = 1 dm³, therefore 1 mL = 1 cm³.",
+      "source": "NIST Special Publication 811 section 5.1.1, Table 6, https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si",
+      "version": "2008 edition; page marked Updated December 8, 2025; read 2026-12-08",
+      "license": "Same as K1: NIST Technical Series license, attribution required. Only facts are recorded.",
       "requirements": ["R2"]
     }
   ]

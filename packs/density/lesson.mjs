@@ -1,12 +1,12 @@
-// 数值题通用实现。只能导入本课包的 model.mjs 和 i18n.mjs,不用时间、随机源或网络。
+// Shared implementation for numeric questions. May import only this pack's model.mjs and i18n.mjs; no time, random source or network.
 import model from './model.mjs';
 import copy from './i18n.mjs';
 
 const NUMBER = '\\d+(?:\\.\\d+)?';
 const LINK = '\\s*(?:是|为|為|=|:|改为|改為|改成|换成|換成|变为|變為|は|が|은|는|이|가|is|of|to|es de|es|de)?\\s*';
-// 汉字单位后面只允许这些字;否则多半是另一个单位(克拉、米每秒)。
+// Only these characters may follow a Chinese unit; otherwise it is probably a different unit (克拉 carat, 米每秒 metres per second).
 const AFTER_HAN_UNIT = '的时時和与與及、是而则則呢,';
-// 沿用上一轮数值时,改动之外只能有这些词。多一个别的内容就重新问,错答比多问一句严重。
+// When reusing last turn's values, only these words may accompany the change. Anything else means asking again: a wrong answer is worse than an extra question.
 const FILLER = /^(?:[\s,.;:!?。、]|把|将|將|那么|那麼|那|如果|若|假如|现在|現在|改为|改為|改成|换成|換成|呢|吧|请|請|再|算|一下|求|是|多少|不变|不變|what if|what about|and|now|if|the|change|set|make|use|it|is|to|then|instead|please)*$/iu;
 const plain = text => String(text).normalize('NFKC');
 const escape = text => plain(text).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
@@ -14,10 +14,10 @@ const show = value => String(Number(value.toPrecision(8)));
 const fill = (row, values) => row.map(line => line.replace(/\{(first|second|result)\}/gu, (_, name) => values[name]));
 const withUnit = (value, quantity) => `${show(value)} ${quantity.unit}`;
 
-/** 返回 { value, spans }、{ wrongUnit: true }、{ invalid: true } 或 {}(没提到这个量)。 */
+/** Returns { value, spans }, { wrongUnit: true }, { invalid: true } or {} (quantity not mentioned). */
 function read(text, quantity) {
   const pattern = new RegExp(`(?:${quantity.names.map(escape).join('|')})${LINK}(-?${NUMBER})\\s*`, 'giu');
-  // 长的写法在前,避免「立方厘米」被更短的写法截断。
+  // Longer spellings first, so 「立方厘米」 is not cut short by a shorter one.
   const spellings = [quantity.unit, ...quantity.also ?? []].map(escape).sort((a, b) => b.length - a.length);
   const unit = new RegExp(`^(?:${spellings.join('|')})(?![a-z\\d/^·*])`, 'iu');
   const values = new Set();
@@ -37,7 +37,7 @@ function read(text, quantity) {
   return values.size === 1 && value > 0 ? { value, spans } : { invalid: true };
 }
 
-/** 去掉读到的条件和课题词之后,剩下的是否只是改条件的套话。 */
+/** After removing the conditions read and the topic words, is only change-request filler left? */
 function onlyEdits(text, spans) {
   let rest = text;
   for (const [start, end] of [...spans].sort((a, b) => b[0] - a[0])) rest = rest.slice(0, start) + ' ' + rest.slice(end);
@@ -60,10 +60,10 @@ export default {
     const first = read(source, model.first);
     const second = read(source, model.second);
     if (first.wrongUnit || second.wrongUnit) return { support: 'clarify', ask: copy.askUnit };
-    // 给了 0、负数或两个不同的值时直接问,不能退回上一轮的值。
+    // Ask when given zero, a negative number or two different values; do not fall back to last turn's value.
     if (first.invalid) return { support: 'clarify', ask: copy.askFirst };
     if (second.invalid) return { support: 'clarify', ask: copy.askSecond };
-    // 这句话里一个条件都没读到时,不能拿上一轮的数据再答一遍。
+    // If no condition was read from this sentence, do not answer again with last turn's data.
     if (first.value === undefined && second.value === undefined) {
       return { support: 'clarify', ask: model.keywords.test(source) ? copy.askFirst : copy.notUnderstood };
     }

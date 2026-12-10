@@ -1,4 +1,4 @@
-// 仅供接入层测试的假课包(合成内容),不是正式课题。
+// A fake pack (synthetic content) for adapter tests only, not a real topic.
 const row = text => ['en', 'es', 'zh', 'zt', 'ja', 'ko'].map(tag => `[${tag}] ${text}`);
 const read = (text, pattern) => Number(pattern.exec(text)?.[1] ?? NaN);
 

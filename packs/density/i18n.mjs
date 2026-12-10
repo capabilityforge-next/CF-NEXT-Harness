@@ -1,5 +1,5 @@
-// 每行六种语言,顺序:en, es, zh-Hans, zh-Hant, ja, ko。每条不换行。
-// 占位符:{first} {second} {result}。提示行不能出现 {result}。
+// Each row has six languages, in the order en, es, zh-Hans, zh-Hant, ja, ko. No line breaks within an entry.
+// Placeholders: {first} {second} {result}. The hint row must not contain {result}.
 export default {
   title: ['Density', 'Densidad', '密度', '密度', '密度', '밀도'],
   description: [

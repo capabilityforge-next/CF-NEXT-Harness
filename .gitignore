@@ -28,5 +28,5 @@ Thumbs.db
 .vscode/
 *.swp
 
-# 课包验证报告
+# Lesson pack verification reports
 /packs/*/qa/

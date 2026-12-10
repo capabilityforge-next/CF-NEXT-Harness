@@ -1,8 +1,8 @@
 {
-  "userWords": "TODO 负责人的原话,不改写",
+  "userWords": "TODO the requester's own words, unedited",
   "requirements": [
-    { "id": "R1", "type": "rule", "text": "TODO 要讲的关系式和适用范围" },
-    { "id": "R2", "type": "behavior", "text": "TODO 缺条件或单位不符时先提问" },
-    { "id": "R3", "type": "behavior", "text": "TODO 超出范围的问法不作答" }
+    { "id": "R1", "type": "rule", "text": "TODO the relation to teach and where it applies" },
+    { "id": "R2", "type": "behavior", "text": "TODO ask first when a condition is missing or the unit is wrong" },
+    { "id": "R3", "type": "behavior", "text": "TODO do not answer out-of-scope questions" }
   ]
 }

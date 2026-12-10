@@ -5,17 +5,17 @@ import { SYNTHETIC_LIMITS } from '../server/synthetic-line.mjs';
 const rawPort = process.argv[2] || '8787';
 const backend = process.argv[3] || process.env.CF_NEXT_SYNTHETIC_PROVIDER;
 if (!/^\d{1,5}$/.test(rawPort) || +rawPort < 1 || +rawPort > 65535) {
-  throw new Error('仅接受本地服务端口。');
+  throw new Error('Only a local server port is accepted.');
 }
-if (!/^[a-z][a-z0-9-]{0,31}$/u.test(backend ?? '')) throw new Error('请给出配置中的合成试验提供方 id。');
+if (!/^[a-z][a-z0-9-]{0,31}$/u.test(backend ?? '')) throw new Error('Give the id of a synthetic trial provider from the configuration.');
 if (process.env.CF_NEXT_SYNTHETIC_LIVE !== '1') {
-  throw new Error('尚未确认此提供方的合成试验(需要 CF_NEXT_SYNTHETIC_LIVE=1)。');
+  throw new Error('The synthetic trial for this provider is not confirmed (set CF_NEXT_SYNTHETIC_LIVE=1).');
 }
 const origin = 'http://127.0.0.1:' + rawPort;
 const readiness = await fetch(origin + '/api/tutor', { signal: AbortSignal.timeout(3000) });
 const capabilities = await readiness.json();
-assert.equal(capabilities.mode, 'synthetic', '此端口未启用合成上游测试。');
-assert.equal(capabilities.syntheticBackend, backend, '此端口的合成试验提供方不匹配。');
+assert.equal(capabilities.mode, 'synthetic', 'The synthetic upstream test is not enabled on this port.');
+assert.equal(capabilities.syntheticBackend, backend, 'The synthetic trial provider on this port does not match.');
 
 function submit(fixtureId) {
   const payload = JSON.stringify({ version: 'cfnext.provider.v1', fixtureId });
@@ -28,14 +28,14 @@ function submit(fixtureId) {
       res.setEncoding('utf8');
       res.on('data', (chunk) => {
         raw += chunk;
-        if (raw.length > 8192) res.destroy(new Error('本机结果超过上限。'));
+        if (raw.length > 8192) res.destroy(new Error('The local result exceeded the size limit.'));
       });
       res.on('error', reject);
       res.on('end', () => {
         try {
           resolve({ ok: res.statusCode === 200, status: res.statusCode, body: JSON.parse(raw) });
         } catch {
-          reject(new Error('本机结果未通过 JSON 解析。'));
+          reject(new Error('The local result is not valid JSON.'));
         }
       });
     });
@@ -51,7 +51,7 @@ for (const [fixtureId, expected] of [
   const { ok, status, body } = await submit(fixtureId);
   if (!ok || body.status !== 'ok') {
     const reason = typeof body.reason === 'string' && /^[a-z_]+$/.test(body.reason) ? body.reason : 'unknown';
-    throw new Error('合成上游检查停止 ' + status + ' ' + reason + '。本脚本不会重试。');
+    throw new Error('Synthetic upstream check stopped: ' + status + ' ' + reason + '. This script does not retry.');
   }
   assert.equal(body.backend, backend);
   assert.ok(body.metrics?.promptTokens <= SYNTHETIC_LIMITS.promptTokens);

@@ -1,44 +1,44 @@
-# 浏览器本地题图识别
+# In-Browser Question Image Recognition
 
-## 使用与范围
+## Use and Scope
 
-在工作台拍照或导入图片，圈选一道题，再按「识别选区」。对照预览修改可编辑题面，补录坐标轴、单位和图形关系后，按「确认题面并继续」。核对页并列显示题号、原图选区、题面文字与图形证据的来源。改变选区后，旧 OCR 与图形核验失效。手输稿留在当前照片的核对窗口，选回相符题号并核对新选区后可主动恢复。重跑 OCR 会将候选文字放在「查看原始识别文字」。确认前只显示草稿。可从同一工作台重新纠正已确认的题面，也可以直接输入文字。
+In the workbench, take or import a photo, select one question, then press "Read selected area". Compare the preview, correct the editable question text, add axes, units and figure relations, then press "Confirm problem and continue". The review page shows side by side where the question number, selected image area, question text and figure evidence come from. Changing the selection invalidates the earlier OCR and figure checks. Text you typed stays in the review window for the current photo, and you can restore it after selecting the matching question number again and checking the new selection. Running OCR again puts the candidate text under "View OCR suggestion". Only a draft is shown before you confirm. You can correct a confirmed question again from the same workbench, or just type the text.
 
-- OCR 覆盖清晰的印刷英文和横排印刷日语。JPEG、PNG 和静态 WebP 可导入。识别不合格时保留手动录入。其它语言、手写、复杂公式、版面、图形及未支持的照片格式应手动录入。
-- 清晰图片也可能丢失负号、分数线、上下标，或把形近数字识别成别的字符。Tesseract 的平均分低于 70 时不显示猜测文字。这个阈值是工程筛选值，高分题面仍须核对。
-- 裁切采用预览方向的归一化坐标。只有选区像素进入本地识别 Worker。Canvas 重编码剥离 EXIF 等原始元数据。原片、裁切像素和 OCR 草稿只保留在本地内存，工作台只接收确认后的文字。
-- 单次只处理一道题，文件限 12 MiB，检查到的源图限 1600 万像素、单边 8192 像素。用于识别的选区限 180 万像素、单边 1920 像素。20 秒超时或取消后终止识别 Worker。浏览器原生解码若已开始，会在返回时及时释放，属于必须在真机测峰值的内存开销。
+- OCR covers clear printed English and horizontal printed Japanese. JPEG, PNG and still WebP can be imported. When recognition is not good enough, manual entry remains. Other languages, handwriting, complex formulas, layouts, figures and unsupported photo formats should be typed in.
+- Even a clear image can lose minus signs, fraction bars or superscripts, or turn similar-looking digits into other characters. No guessed text is shown when Tesseract's mean confidence is below 70. This threshold is an engineering filter; high-scoring text still has to be checked.
+- Cropping uses normalised coordinates in preview orientation. Only the selected pixels reach the local recognition worker. Re-encoding through Canvas strips EXIF and other original metadata. The original photo, cropped pixels and OCR draft stay in local memory only; the workbench receives just the confirmed text.
+- One question at a time. Files are limited to 12 MiB, source images to 16 million pixels and 8192 pixels per side, and the area sent for recognition to 1.8 million pixels and 1920 pixels per side. The recognition worker is terminated after 20 seconds or on cancel. If the browser's native decoding has already started, it is released as soon as it returns; this memory cost has to be measured at peak on real devices.
 
-## 直角三角形题图
+## Right-Triangle Images
 
-- 导入原创合成卷面，输入目标题号或在原图上圈选。题号定位和整题覆盖需要分别核对。选区改变会清除上一选区的题文、图形字段和确认状态。
-- 选中只含一道题及其原图的选区后，先识别题干，再检查原图证据。对于清晰印刷、两条直角边近水平和竖直、直角处印有小方框、题目问斜边的三角形，本机可定位方框、三处点名和两处边长。读印刷标签与根据其余点名和题干得到的候选会分开标明。
-- 对照标出的原图证据确认后进入提示，再展开勾股解法。修改一条直角边会更新同一图并保留另一条边和角度；分步观看可以暂停、重放或通过键盘跳步。运动中的近似读数至多两位小数，静态步骤和讲解使用已核数据。
-- 图形裁断时要求重新选区或重拍。没有读出方框时会询问哪个顶点有直角标记。同一裁片内存在多道题或多张图时需重新圈选。字读不清但原图可辨时，可补录对应长度再确认。其它几何条件可人工记录以供参考。
-- 原图留于导入它的浏览器标签页；重新打开时恢复题文、已确认的条件、互动图和练习。照片、临时识别像素和 API 凭据不进入学习记录。手机上的简体中文界面与现有英文／横排日文文字识别是独立设置。
+- Import an original synthetic worksheet, then enter the target question number or select it on the image. Locating the question number and covering the whole question have to be checked separately. Changing the selection clears the previous text, figure fields and confirmation.
+- Once the selection contains just one question and its figure, read the question text first, then check the figure evidence. For a clearly printed triangle with near-horizontal and near-vertical legs, a small square at the right angle and a question asking for the hypotenuse, the device can locate the square, three vertex names and two side lengths. Labels read from print are marked separately from candidates inferred from the other vertex names and the question.
+- Confirm against the highlighted evidence to get a hint, then expand the Pythagorean solution. Changing one leg updates the same figure and keeps the other leg and the angle. The step-by-step view can be paused, replayed or stepped with the keyboard. Approximate readings during motion have at most two decimal places; static steps and explanations use the confirmed data.
+- A cut-off figure asks you to reselect or retake. If no square is found, you are asked which vertex has the right-angle mark. Several questions or figures in one crop must be reselected. If text is unreadable by OCR but legible in the image, you can enter the length and confirm. Other geometric conditions can be noted by hand for reference.
+- The original image stays in the browser tab that imported it. Reopening restores the question text, confirmed conditions, interactive figure and practice. Photos, temporary recognition pixels and API credentials never enter learning records. The Simplified Chinese interface on phones is independent of English and horizontal Japanese text recognition.
 
-## 运行与可分发性
+## Runtime and Redistribution
 
-采用 Tesseract.js 7.0.0 Worker、同版非 SIMD LSTM WASM 内核及官方 `tessdata_fast` 4.1.0 两个语言包。Worker 通过固定的消息协议启动并绑定一个任务。该封装让取消能中断初始化，升级时需重跑浏览器验收。两套语言包中，英文路径需 8,120,879 字节，日语路径需 6,479,051 字节，合计共享内核后为 10,592,139 字节。首次识别加载同源静态文件。已缓存的语言可在断网后识别。断网时若语言文件未缓存或已被回收，会显示手动录入。 [Tesseract.js 发行版](https://github.com/naptha/tesseract.js/releases/tag/v7.0.0) · [Worker 传输源码](https://github.com/naptha/tesseract.js/blob/42eae669e4b3a66429d8516f078912cc747a89df/src/worker-script/index.js) · [tessdata_fast 官方仓库](https://github.com/tesseract-ocr/tessdata_fast/tree/65727574dfcd264acbb0c3e07860e4e9e9b22185)
+The app uses the Tesseract.js 7.0.0 worker, the non-SIMD LSTM WASM core of the same version and two official `tessdata_fast` 4.1.0 language files. The worker is started through a fixed message protocol and bound to one job; this wrapper lets cancel interrupt initialisation, so upgrades need the browser checks run again. The English path needs 8,120,879 bytes and the Japanese path 6,479,051 bytes; with the shared core counted once the total is 10,592,139 bytes. The first recognition loads same-origin static files. A cached language works offline. If offline and the language file is not cached or has been evicted, manual entry is offered. [Tesseract.js release](https://github.com/naptha/tesseract.js/releases/tag/v7.0.0) · [Worker transport source](https://github.com/naptha/tesseract.js/blob/42eae669e4b3a66429d8516f078912cc747a89df/src/worker-script/index.js) · [tessdata_fast repository](https://github.com/tesseract-ocr/tessdata_fast/tree/65727574dfcd264acbb0c3e07860e4e9e9b22185)
 
-Worker 代码、WASM 和语言权重原样打包。保留 `web/assets/ocr/licenses/` 和相邻的 `worker.min.js.LICENSE.txt`，其中包含上游 Apache-2.0 文本及 Worker 和 WASM 内置依赖的 MIT、BSD、IJG 等许可与声明。所有随包文件的上游版本、成员路径、许可和 SHA-256 见 [`web/ocr/assets.json`](../web/ocr/assets.json)，npm 档另有官方注册表 SHA-512。语言权重许可覆盖所列权重文件，实际教学与用户上传内容另行核验。 [内核上游版本和构建脚本](https://github.com/naptha/tesseract.js-core/tree/acffef2b66eb44a31df297e11d905f4b39001068) · [官方权重许可证](https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE)
+Worker code, WASM and language weights are packaged unmodified. Keep `web/assets/ocr/licenses/` and the adjacent `worker.min.js.LICENSE.txt`, which contain the upstream Apache-2.0 text and the MIT, BSD, IJG and other licenses and notices of dependencies built into the worker and WASM. The upstream version, member path, license and SHA-256 of every bundled file are in [`web/ocr/assets.json`](../web/ocr/assets.json); npm archives also have the official registry SHA-512. The language weight license covers the listed weight files; teaching content and user uploads are checked separately. [Core upstream version and build scripts](https://github.com/naptha/tesseract.js-core/tree/acffef2b66eb44a31df297e11d905f4b39001068) · [Weights license](https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE)
 
 This software is based in part on the work of the Independent JPEG Group.
 
-随包验证不需要联网。只有修复缺失或损坏文件时才运行 `--restore`，需要 HTTPS、`curl` 和 `tar`，逐件验过 SHA-256 后安装。
+Verifying the bundled files needs no network. Run `--restore` only to repair missing or damaged files; it needs HTTPS, `curl` and `tar`, and installs each file after checking its SHA-256.
 
 ```sh
 node tools/ocr/prepare-assets.mjs --verify
 node --test tests/ocr-image.test.mjs
 ```
 
-## 验收证据
+## Test Evidence
 
-测试机上以 Chrome 157.0.8103.80、本项目 HTTP 服务和 Service Worker 运行合成图。英文裁切识别 171 ms、平均分 95，横排日语 165 ms、平均分 91。标题在选区之外，没有进入草稿。模糊公式未产生候选文字。英文语言包未缓存的断网重开提示手动录入，读过缓存后断网重开仍得到同一英文题面，用时 121 ms。在启动引擎时取消，经验证 Worker 终止。测试中没有观测到跨源请求或 HTTP 写请求。样本是功能验收，尚未量化真实拍图正确率、手机峰值内存、温度或存储回收。
+Synthetic images were run on a test machine with Chrome 157.0.8103.80, this project's HTTP server and its service worker. An English crop was read in 171 ms with mean confidence 95, horizontal Japanese in 165 ms with 91. A title outside the selection did not enter the draft. A blurred formula produced no candidate text. Reopening offline without the English language file cached offered manual entry; after the cache was filled, reopening offline gave the same English text in 121 ms. Cancelling while the engine was starting was confirmed to terminate the worker. No cross-origin or HTTP write requests were observed. These were functional checks; accuracy on real photos, peak phone memory, temperature and storage eviction have not been measured.
 
-在 390 × 844 视口，模糊 JPEG 保持空白，关闭后立即更换清晰的 JPEG 可重新识别。把识别结果中的截距从 −1 改为 −2，确认前工作台没有题目回合。确认后出现一个带修改后题面的回合。
+At a 390 × 844 viewport, a blurred JPEG stayed blank, and closing and switching to a clear JPEG allowed recognition again. The intercept in a result was changed from −1 to −2; there was no question turn in the workbench before confirming, and one turn with the corrected text afterwards.
 
-用已安装的 Playwright 与 Chromium 复跑。按环境提供 Playwright 包路径和 Chrome 可执行文件。可选输出截图到 `CF_NEXT_OCR_EVIDENCE_DIR`。脚本使用 390 px 窄视口验证工作台和可编辑草稿。iPhone Safari 和 Android Chrome 的真机验收仍待进行。
+To rerun with an installed Playwright and Chromium, provide the Playwright package path and Chrome executable from your environment. Screenshots can optionally be written to `CF_NEXT_OCR_EVIDENCE_DIR`. The script uses a narrow 390 px viewport to check the workbench and the editable draft. Testing on real iPhone Safari and Android Chrome is still pending.
 
 ```sh
 node tools/ocr/verify-browser.mjs

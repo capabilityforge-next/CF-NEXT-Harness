@@ -367,14 +367,14 @@ export function createHarness({ storage = defaultStorage(), provider, onlineProv
     session.lastQuestion = null;
   }
 
-  // 课包课题走独立路径:下面按学科写的启发式规则只认识内置课题。
+  // Pack topics take their own path: the subject heuristics below only know built-in topics.
   function packTarget(skillId, text, session, options) {
     if (options.diagramFacts || options.triangle) return null;
     const requested = options.topicId ?? matchTopic(skillId, text);
     if (requested) return packs.get(skillId, requested) ? requested : null;
     if (!packs.get(skillId, session?.topicId) || options.replaceProblem && !options.correction) return null;
     if (options.skipRoute || !suggestedRoute(skillId, text, session).some((id) => id !== skillId)) return session.topicId;
-    // 别的学科也认得这句话时,只有课包从中读到了新条件才留下;单看 supported 不可靠。
+    // When another subject also recognises the sentence, stay only if the pack read a new condition from it; supported alone is not reliable.
     const own = deriveLesson({ skillId, topicId: session.topicId, text, priorContext: session.context });
     const readNew = own.support === 'supported' && own.context?.pack &&
       JSON.stringify(own.context.pack) !== JSON.stringify(session.context?.pack);
@@ -394,7 +394,7 @@ export function createHarness({ storage = defaultStorage(), provider, onlineProv
       publish(true);
       return false;
     }
-    // 追问缺失条件时,保留课包上一轮的草稿。
+    // When asking for a missing condition, keep the pack's draft from the last turn.
     const awaiting = !session.stage && Boolean(session.context);
     const phase = options.phase ?? (isHintRequest(text) || awaiting ? 'hint' : phaseFor(text, session));
     const newProblem = Boolean(options.replaceProblem) ||
@@ -405,7 +405,7 @@ export function createHarness({ storage = defaultStorage(), provider, onlineProv
       priorContext: newProblem ? null : session.context,
     });
     const blocks = lesson.support === 'supported' ? teachingBlocks(lesson, phase) : [];
-    // 未能回答的新输入不能改写已确认的题面。
+    // New input that could not be answered must not rewrite the confirmed question.
     const replace = newProblem && (options.replaceProblem || blocks.length > 0 || !session.problem?.confirmed);
     if (replace) {
       if (session.problem || session.stage || session.exercise) replaceTopicContext(session);
@@ -459,7 +459,7 @@ export function createHarness({ storage = defaultStorage(), provider, onlineProv
     if (!blocked) {
       const packTopic = packTarget(skill.id, text, session, options);
       if (packTopic) return submitPackTurn(skill, packTopic, text, options);
-      // 离开课包课题时按新会话处理,内置规则不接手课包的上下文。
+      // Leaving a pack topic starts a new session; built-in rules do not take over pack context.
       if (packs.get(skill.id, session?.topicId)) session = null;
     }
     const freshLesson = !blocked && !options.revisit && !options.replaceProblem && !options.topicId && startsFreshMaterial(text);
@@ -849,7 +849,7 @@ export function createHarness({ storage = defaultStorage(), provider, onlineProv
     onlinePreview = null;
     if (typeof onlineProvider?.select !== 'function' || draft || route || run) return null;
     const session = active();
-    // 课包课题没有经过审核的公开标签,不发给联网服务。
+    // Pack topics have no reviewed public labels, so they are not sent to online services.
     if (packs.get(session?.skillId, session?.topicId)) return null;
     const reply = session?.messages.at(-1);
     if (!reply || reply.active === false || reply.role !== 'assistant' || reply.onlineFocus || reply.onlineReceipt || reply.coverage ||
@@ -1009,7 +1009,7 @@ export function createHarness({ storage = defaultStorage(), provider, onlineProv
     session.exercise = {
       id: practice.id, prompt: practice.prompt, choices: practice.choices ?? [],
       status: 'open', feedback: null, attempts: [], hintUsed: false, practice,
-      // 界面只拿到题干和提示的译文;讲解含答案,答对后再给。
+      // The interface gets only the translated question and hint; the explanation contains the answer and is given after a correct reply.
       ...(practice.copy ? { copy: { prompt: practice.copy.prompt, hint: practice.copy.hint } } : {}),
     };
     session.updatedAt = Date.now();

@@ -1,4 +1,4 @@
-// 独立判分:只根据英文题干复算答案。不得导入课包的任何文件,算式自己重写。
+// Independent oracle: recompute the answer from the English question only. Import nothing from the pack; write the formula yourself.
 export function solve(englishPrompt) {
-  throw new Error('TODO 从题干读出已知量并计算: ' + englishPrompt);
+  throw new Error('TODO read the known values from the question and compute: ' + englishPrompt);
 }

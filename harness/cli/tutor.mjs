@@ -6,13 +6,13 @@ import { init } from './init.mjs';
 import { register, unregister } from './register.mjs';
 import { CHECKS, spec, verify } from './verify.mjs';
 
-const USAGE = `用法:
-  tutor init <id> --subject <学科> [--template quantitative]
+const USAGE = `Usage:
+  tutor init <id> --subject <subject> [--template quantitative]
   tutor spec-check <id>
   tutor verify <id> [--only ${CHECKS.join('|')}]
   tutor register <id>
   tutor unregister <id>`;
-const MARK = { pass: '通过', fail: '失败', blocked: '未运行' };
+const MARK = { pass: 'pass', fail: 'FAIL', blocked: 'skip' };
 
 export async function main(argv, { root = REPOSITORY, print = console.log } = {}) {
   const [command, id, ...rest] = argv;
@@ -28,26 +28,26 @@ export async function main(argv, { root = REPOSITORY, print = console.log } = {}
   }
   if (command === 'init') {
     const target = await init({ root, id, ...options });
-    print(`已创建 ${relative(root, target)}。填完 TODO 后运行: tutor verify ${id}`);
+    print(`Created ${relative(root, target)}. Fill in the TODOs, then run: tutor verify ${id}`);
   } else if (command === 'spec-check') {
     const problems = await spec(packDirectory(root, id));
-    print(problems.length ? problems.join('\n') : '要求、来源和用例对得上。');
+    print(problems.length ? problems.join('\n') : 'Requirements, sources and cases agree.');
     return problems.length ? 1 : 0;
   } else if (command === 'verify') {
     const report = await verify({ root, id, only: options.only });
     for (const [name, { status, problems }] of Object.entries(report.checks)) {
       print(`${MARK[status]}  ${name}`);
       for (const problem of problems.slice(0, 40)) print('      ' + problem);
-      if (problems.length > 40) print(`      ……另有 ${problems.length - 40} 条,见 qa/ 下的报告`);
+      if (problems.length > 40) print(`      …and ${problems.length - 40} more; see the report under qa/`);
     }
-    print(report.passed ? `\n${id} 通过。` : `\n${id} 未通过。`);
+    print(report.passed ? `\n${id} passed.` : `\n${id} did not pass.`);
     return report.passed ? 0 : 1;
   } else if (command === 'unregister') {
     await unregister({ root, id });
-    print(`已从应用撤下 ${id}。`);
+    print(`Removed ${id} from the app.`);
   } else {
     const meta = await register({ root, id });
-    print(`已注册 ${meta.skillId}/${meta.id}。请运行 npm test,并在工作台里走一遍。`);
+    print(`Registered ${meta.skillId}/${meta.id}. Run npm test and try it in the workbench.`);
   }
   return 0;
 }

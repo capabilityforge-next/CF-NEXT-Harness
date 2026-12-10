@@ -15,7 +15,7 @@ import { PACKS } from '../packs/registry.mjs';
 const builtIn = { math, physics, chemistry, science, english, japanese };
 export const packs = createPackSet(PACKS, builtIn);
 
-// 课包课题排在内置课题之后,默认课题 topics[0] 不变。
+// Pack topics come after built-in ones, so the default topic topics[0] is unchanged.
 export const SKILLS = Object.freeze(Object.fromEntries(Object.entries(builtIn).map(([id, entry]) => {
   const added = packs.topics(id);
   return [id, added.length ? Object.freeze({ ...entry, topics: Object.freeze([...entry.topics, ...added]) }) : entry];

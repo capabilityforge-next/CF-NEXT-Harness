@@ -1,77 +1,77 @@
-# 在线提供方配置
+# Online Provider Configuration
 
-代码里不写任何模型厂商。在线重排（`--online`）和两步合成试验（`--synthetic`）使用哪些服务，全部由部署方的 JSON 配置文件决定。默认启动不读取配置，也不发出任何外部请求。
+The code names no model vendor. Which services online re-ranking (`--online`) and the two-step synthetic trial (`--synthetic`) use is decided entirely by the operator's JSON configuration file. A default start reads no configuration and makes no external requests.
 
-## 环境变量
+## Environment Variables
 
-| 变量 | 作用 |
+| Variable | Purpose |
 | --- | --- |
-| `CF_NEXT_PROVIDERS_CONFIG` | 配置文件路径。`--online` 未设置时没有可选服务；`--synthetic` 必须设置。 |
-| 每个条目的 `keyEnv` | 该服务的密钥，由进程环境注入。服务器读取后立即从自身环境删除。 |
-| `CF_NEXT_SYNTHETIC_LIVE=1` | 显式开启两步合成试验。`--synthetic` 和 `tools/synthetic-check.mjs` 都要求。 |
-| `CF_NEXT_SYNTHETIC_PROVIDER` | 合成试验使用的条目 `id`。`tools/synthetic-check.mjs` 也接受第二个参数。 |
-| `CF_NEXT_ONLINE_MAX_REQUESTS`、`CF_NEXT_ONLINE_MAX_USD` | 在线重排的进程预算，默认 8 次、$0.02，最高 16 次、$0.04。 |
-| `CF_NEXT_PRIVATE_HTTPS_ORIGIN` | 可选，私有 HTTPS 反向代理的精确外层 origin。 |
+| `CF_NEXT_PROVIDERS_CONFIG` | Path to the configuration file. Without it, `--online` offers no services; `--synthetic` requires it. |
+| Each entry's `keyEnv` | That service's key, injected through the process environment. The server deletes it from its own environment as soon as it has read it. |
+| `CF_NEXT_SYNTHETIC_LIVE=1` | Explicitly enables the two-step synthetic trial. Required by both `--synthetic` and `tools/synthetic-check.mjs`. |
+| `CF_NEXT_SYNTHETIC_PROVIDER` | The `id` of the entry to use in the synthetic trial. `tools/synthetic-check.mjs` also accepts it as the second argument. |
+| `CF_NEXT_ONLINE_MAX_REQUESTS`, `CF_NEXT_ONLINE_MAX_USD` | Per-process budget for online re-ranking. Defaults to 8 requests and $0.02; the maximum is 16 requests and $0.04. |
+| `CF_NEXT_PRIVATE_HTTPS_ORIGIN` | Optional. The exact outer origin of a private HTTPS reverse proxy. |
 
-密钥不能写进配置文件、网页、URL、脚本参数或日志。
+Never put keys in the configuration file, web pages, URLs, script arguments or logs.
 
-## 文件格式
+## File Format
 
 ```json
 { "version": 1, "providers": [ { "id": "…", "keyEnv": "…", "…": "…" } ] }
 ```
 
-最多 8 个条目。`id` 和 `keyEnv` 不能重复；同一密钥不会同时用于两个条目。文件不超过 64 KiB，任何一项不合规时服务器拒绝启动并说明是第几个条目。
+At most 8 entries. `id` and `keyEnv` must be unique, so one key is never used by two entries. The file must be no larger than 64 KiB. If anything is invalid, the server refuses to start and says which entry is at fault.
 
-| 字段 | 要求 |
+| Field | Requirement |
 | --- | --- |
-| `id` | 小写字母、数字和连字符，作为服务标识。 |
-| `label` | 界面上显示的名称。 |
-| `endpoint` | 精确的 HTTPS Chat Completions 地址，不含账号、查询串或片段。 |
-| `keyEnv` | 存放密钥的环境变量名（大写）。 |
-| `keyPattern` | 可选，以 `^` 开头、`$` 结尾的正则，用来拒绝填错服务的密钥。 |
-| `model` | 请求里发送的模型名。 |
-| `resolvedModels` | 允许的返回模型名（小写）。不在列表里的回复被拒绝。 |
-| `route` | 路由说明，写入结果记录。 |
-| `retention` | `provider-policy`（按服务条款处理）或 `may-retain-and-train`（可能保留并用于训练），界面据此显示提示。 |
-| `promptPerMillionUsd`、`outputPerMillionUsd` | 每百万 token 价格，用于预扣预算。单次最高预留不得超过 $0.04。 |
-| `maxTokens` | 单次输出上限。 |
-| `responseFormat` | `json_object`、`json_schema`（使用应用固定的 schema）或 `none`。 |
-| `requestExtras` | 附加到请求体的字段，不超过 1 KiB，不能覆盖 `model`、`messages`、`max_tokens`、`stream`、`response_format`。 |
-| `headers` | 附加请求头，不能设置授权、内容类型等由服务器管理的头。 |
-| `costField` | `estimated`（按价格估算）或 `reported`（要求回复 `usage.cost`，且不得超过按价格算出的上限）。 |
-| `checks` | 可选的回复检查：`upstreamProvider`（回复的 `provider` 必须一致）、`rejectByok`、`rejectReasoningContent`、`rejectResponseHeaders`（出现这些响应头即拒绝）。 |
-| `disclosure` | 可选，按界面语言（`en`、`es`、`zh-Hans`、`zh-Hant`、`ja`、`ko`）给出的处理说明；缺省时按 `retention` 显示通用文字。 |
+| `id` | Lowercase letters, digits and hyphens. Identifies the service. |
+| `label` | The name shown in the interface. |
+| `endpoint` | The exact HTTPS Chat Completions URL, with no credentials, query string or fragment. |
+| `keyEnv` | Name (uppercase) of the environment variable holding the key. |
+| `keyPattern` | Optional regular expression starting with `^` and ending with `$`, used to reject a key meant for another service. |
+| `model` | The model name sent in requests. |
+| `resolvedModels` | Model names (lowercase) allowed in replies. Replies naming anything else are rejected. |
+| `route` | Description of the route, written to result records. |
+| `retention` | `provider-policy` (handled under the service's terms) or `may-retain-and-train` (may be retained and used for training). The interface shows a notice accordingly. |
+| `promptPerMillionUsd`, `outputPerMillionUsd` | Price per million tokens, used to reserve budget. A single request may reserve at most $0.04. |
+| `maxTokens` | Output limit per request. |
+| `responseFormat` | `json_object`, `json_schema` (the app's fixed schema) or `none`. |
+| `requestExtras` | Extra request body fields, at most 1 KiB. Cannot override `model`, `messages`, `max_tokens`, `stream` or `response_format`. |
+| `headers` | Extra request headers. Cannot set headers the server manages, such as authorization and content type. |
+| `costField` | `estimated` (from the prices) or `reported` (the reply must include `usage.cost`, no higher than the limit computed from the prices). |
+| `checks` | Optional reply checks: `upstreamProvider` (the reply's `provider` must match), `rejectByok`, `rejectReasoningContent`, `rejectResponseHeaders` (reject if any of these response headers appear). |
+| `disclosure` | Optional data-handling notice per interface language (`en`, `es`, `zh-Hans`, `zh-Hant`, `ja`, `ko`). Without it, generic text is shown according to `retention`. |
 
-浏览器从 `GET /api/tutor/focus` 取得同样的公开描述（不含 `keyEnv`、`keyPattern`），按同一规则生成请求预览。服务器重新生成请求体并核对预览的 SHA-256，配置的字段不会被浏览器改动。
+The browser gets the same public description (without `keyEnv` and `keyPattern`) from `GET /api/tutor/focus` and builds the request preview by the same rules. The server rebuilds the request body and compares its SHA-256 with the preview, so the browser cannot change configured fields.
 
-## 示例
+## Examples
 
-`config/examples/` 下的文件是可直接使用的示例，自动测试会校验它们：
+The files in `config/examples/` are ready to use and are validated by the automated tests:
 
-- `deepseek.json`：DeepSeek 官方接口，非思考 JSON 模式。
-- `openrouter.json`：OpenRouter，固定 Liquid 路由和价格上限，要求服务回报费用并拒绝 BYOK 与缓存命中。
-- `deepseek-and-openrouter.json`：两者同时提供。
+- `deepseek.json`: the official DeepSeek API, non-thinking JSON mode.
+- `openrouter.json`: OpenRouter with a fixed Liquid route and price cap; requires the service to report cost, and rejects BYOK and cache hits.
+- `deepseek-and-openrouter.json`: both.
 
-示例里的价格和模型名记录的是 2026 年 11 月核对时的值。使用前请按服务当前公布的信息复核。
+Prices and model names in the examples are as checked in November 2026. Confirm them against what each service currently publishes before use.
 
 ```sh
-# 在线重排
+# Online re-ranking
 CF_NEXT_PROVIDERS_CONFIG=config/examples/deepseek.json DEEPSEEK_API_KEY=… npm run start:online
 
-# 两步合成试验（另开终端运行 synthetic-check，第一个参数为端口）
+# Two-step synthetic trial (run synthetic-check in another terminal; the first argument is the port)
 CF_NEXT_SYNTHETIC_LIVE=1 CF_NEXT_PROVIDERS_CONFIG=config/examples/openrouter.json \
   CF_NEXT_SYNTHETIC_PROVIDER=openrouter OPENROUTER_API_KEY=… node tools/serve.mjs --synthetic --port 4173
 CF_NEXT_SYNTHETIC_LIVE=1 node tools/synthetic-check.mjs 4173 openrouter
 ```
 
-实际使用时请从进程环境或密钥管理工具注入密钥，不要像上面这样写在命令行历史里。
+In real use, inject keys from the process environment or a secret manager rather than leaving them in your shell history as above.
 
-## 复核
+## Checking
 
 ```sh
 node --test tests/provider-config.test.mjs tests/online-focus.test.mjs \
   tests/provider-synthetic-json-object.test.mjs tests/provider-synthetic-json-schema.test.mjs
 ```
 
-测试只使用 `tests/fixtures/providers.mjs` 里的两个虚构服务（`.invalid` 域名），不会访问真实服务。`tests/provider-config.test.mjs` 还会检查 `server/`、`web/`、`tools/`、`tests/` 里没有出现厂商名。
+The tests use only the two fictional services in `tests/fixtures/providers.mjs` (on `.invalid` domains) and never contact a real one. `tests/provider-config.test.mjs` also checks that no vendor name appears in `server/`, `web/`, `tools/` or `tests/`.

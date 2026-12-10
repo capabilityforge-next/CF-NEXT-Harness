@@ -1,14 +1,14 @@
 ---
 name: tutor-start
-description: 做课包的第一步:一轮问清范围,记录负责人原话。
+description: "First step of a lesson pack: settle the scope in one round of questions and record the requester's own words."
 ---
 
-# 定范围
+# Set the Scope
 
-1. 一次问完(能从请求里看出来的不要再问):学科和课题、已知量与所求量、单位、哪些问法不回答、面向的年级。
-2. 检查是否做得了:目前只有「两个已知量求一个结果」的数值题模板;不支持图示、选择题、单位换算。超出就说明,不要硬套。
-3. `npm run tutor -- init <id> --subject <学科>`。`<id>` 用小写英文,不能和现有课题重名。
-4. 写 `requirements.json`:
-   - `userWords` 逐字抄负责人的话。你自己推断的内容、别人的转述都不能放进这里;拿到的是转述时,只抄引号里的原话。
-   - 要求编号 `R1`、`R2`……;公式类标 `rule`,行为类标 `behavior`。推断出的要求在文字里注明「推断,待确认」。
-5. 范围请负责人确认。对方已明确说直接做时,在交付时列出你的推断。
+1. Ask everything at once, skipping what the request already says: subject and topic, known quantities and the quantity to find, units, which phrasings should not be answered, and the target grade.
+2. Check that it can be done. There is only a numeric template for "two known quantities, one result"; diagrams, multiple choice and unit conversion are not supported. If the request goes beyond that, say so instead of forcing it to fit.
+3. `npm run tutor -- init <id> --subject <subject>`. Use lowercase English for `<id>`, and do not reuse an existing topic name.
+4. Write `requirements.json`:
+   - Copy the requester's words into `userWords` exactly, in their original language. Your own inferences and other people's paraphrases do not belong there; if you received a paraphrase, copy only the quoted words.
+   - Number the requirements `R1`, `R2` and so on; mark formulas `rule` and behaviour `behavior`. Label an inferred requirement as "inferred, to be confirmed".
+5. Ask the requester to confirm the scope. If they have clearly said to go ahead, list your inferences at handover.

@@ -1,14 +1,14 @@
 ---
 name: tutor-domain
-description: 为课包里的每条公式和规则找可用来源,记录版本与许可。
+description: Find a usable source for every formula and rule in the pack, and record its version and license.
 ---
 
-# 查来源
+# Find Sources
 
-1. 打开原始页面读正文和页脚。**不要相信搜索摘要里的许可说明**,同一出版方的许可会改。
-2. 可用:公有领域、CC0、CC BY,或负责人指定并确认有权使用的教材。
-   - 政府作品常见的形式是「本国无版权,境外另行授予免费转载和演绎权,要求署名」(如 NIST Technical Series)。没有非商用、相同方式共享或 AI 限制时按 CC BY 对待,在交付时说明。
-3. 不用:含 NonCommercial 或 ShareAlike 的许可;禁止用于生成式 AI 的材料;看不到许可的页面。
-4. 只记录事实(公式、单位关系)和出处。讲解、题干、例题自己写,不照抄原文。
-5. `knowledge.json` 每条写:`cite`(显示给学生的短出处,最多 100 字符)、`statement`、`source`(出版物、章节、网址)、`version`(版本或读取日期)、`license`(照页面原话概括,含限制条件)、对应的要求编号。
-6. 找不到可用来源就停下来问负责人。
+1. Open the original page and read the body and footer. **Do not trust license statements in search snippets**; a publisher's license can change.
+2. Usable: public domain, CC0, CC BY, or teaching material that the requester names and confirms they have the right to use.
+   - Government works often read "not subject to copyright in the home country; elsewhere a free right to reprint and adapt is granted with attribution" (for example the NIST Technical Series). If there is no non-commercial, share-alike or AI restriction, treat it as CC BY and say so at handover.
+3. Not usable: licenses with NonCommercial or ShareAlike terms; material that forbids use with generative AI; pages whose license you cannot see.
+4. Record only facts (formulas, unit relations) and where they come from. Write explanations, questions and examples yourself; do not copy the original text.
+5. For each entry in `knowledge.json`, give `cite` (a short source shown to students, at most 100 characters), `statement`, `source` (publication, section, URL), `version` (edition or date read), `license` (a faithful summary of the page's wording, including restrictions) and the requirement numbers it supports.
+6. If you cannot find a usable source, stop and ask the requester.

@@ -2,9 +2,9 @@
   "rules": [
     {
       "id": "K1",
-      "cite": "TODO 显示给学生的短出处,最多 100 字符",
-      "statement": "TODO 公式或规则",
-      "source": "TODO 教材、课程标准或公开资料,写到章节或网址",
+      "cite": "TODO short source shown to students, at most 100 characters",
+      "statement": "TODO formula or rule",
+      "source": "TODO textbook, curriculum standard or public material, down to the section or URL",
       "version": "TODO",
       "license": "TODO",
       "requirements": ["R1"]

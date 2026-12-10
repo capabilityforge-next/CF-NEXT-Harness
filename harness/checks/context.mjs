@@ -1,4 +1,4 @@
-// 在应用的临时副本里装上待检课包,检查项都对着真实运行时。
+// Install the pack into a temporary copy of the app so that checks run against the real runtime.
 import { cp, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
@@ -20,7 +20,7 @@ export async function openContext({ root, directory }) {
     const { seeded, normalizeText } = await load('skills/common.mjs');
     const rejected = skills.packs.rejected.find(({ id }) => id === meta.id);
     const pack = skills.packs.get(meta.skillId, meta.id);
-    if (!pack) throw new Error(`应用拒绝装载课包: ${rejected?.reason ?? '未注册'}`);
+    if (!pack) throw new Error(`the app refused to load the pack: ${rejected?.reason ?? 'not registered'}`);
     const open = () => {
       let saved = null;
       const harness = createHarness({ storage: {

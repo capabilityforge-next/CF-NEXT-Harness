@@ -9,7 +9,7 @@ First open-source release. It is derived from the internal release candidate 1.5
 ### Added
 
 - A physics topic on density: given a mass in g and a volume in cm³ or mL, it finds the density. Its non-English wording has not been reviewed by native speakers.
-- Lesson packs and the `tutor` command (`harness/`, `packs/`, `AGENTS.md`) for building and checking new topics. See `harness/README.md` (Chinese).
+- Lesson packs and the `tutor` command (`harness/`, `packs/`, `AGENTS.md`) for building and checking new topics. See `harness/README.md`.
 
 ### Changed
 

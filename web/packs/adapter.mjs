@@ -1,5 +1,5 @@
-// 课包接入层(pack API v1)。课包只返回六语文本行,内部讲解格式在这里生成。
-// 行的顺序:en, es, zh-Hans, zh-Hant, ja, ko。v1 不支持图示和选择题。
+// Lesson pack adapter (pack API v1). Packs return only six-language text rows; the internal explanation format is built here.
+// Row order: en, es, zh-Hans, zh-Hant, ja, ko. v1 does not support diagrams or multiple choice.
 import { block, clarifyBlock, verifiedBlocks } from '../i18n/lesson-blocks.mjs';
 
 export const PACK_API = 1;
@@ -41,7 +41,7 @@ function validGrading(grading) {
   return grading?.kind === 'integers' && Array.isArray(grading.values) && grading.values.every(Number.isInteger);
 }
 
-// 判分时学生答案做过 NFKC 和小写归一(³ 变成 3),单位要按同样方式归一。
+// Student answers are NFKC-normalised and lowercased before grading (³ becomes 3), so units must be normalised the same way.
 function normalGrading(grading) {
   return grading.units
     ? { ...grading, units: grading.units.map(unit => unit.normalize('NFKC').toLocaleLowerCase('und')) }
@@ -89,7 +89,7 @@ export function practicePack(pack, random, { settings }) {
   }
 }
 
-/** 不合格的课包跳过并记录,不影响其余课题。 */
+/** Invalid packs are skipped and recorded without affecting other topics. */
 export function createPackSet(list, skills) {
   const byKey = new Map();
   const rejected = [];

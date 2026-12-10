@@ -47,7 +47,7 @@ function protocol(send, closeTransport, observe = () => {}) {
     closed = true;
     for (const { reject, timeout, method } of pending.values()) {
       clearTimeout(timeout);
-      reject(new Error('Chromium 调试连接已关闭 ' + method));
+      reject(new Error('Chromium debugging connection closed ' + method));
     }
     pending.clear();
   }
@@ -56,12 +56,12 @@ function protocol(send, closeTransport, observe = () => {}) {
     receive, disconnect,
     close() { disconnect(); closeTransport(); },
     call(method, params = {}, timeoutMs = 12000) {
-      if (closed) return Promise.reject(new Error('Chromium 调试连接已关闭。'));
+      if (closed) return Promise.reject(new Error('Chromium debugging connection closed.'));
       const id = ++sequence;
       return new Promise((resolve, reject) => {
         const timeout = setTimeout(() => {
           pending.delete(id);
-          reject(new Error('浏览器命令超时 ' + method));
+          reject(new Error('Browser command timed out ' + method));
         }, timeoutMs);
         pending.set(id, { resolve, reject, timeout, method });
         try { send(JSON.stringify({ id, method, params })); }
@@ -81,7 +81,7 @@ function connect(address, observe) {
   socket.addEventListener('message', (event) => client.receive(event.data));
   socket.addEventListener('close', client.disconnect);
   return new Promise((resolve, reject) => {
-    socket.addEventListener('error', () => reject(new Error('无法连接本次测试的 Chromium。')), { once: true });
+    socket.addEventListener('error', () => reject(new Error('Could not connect to the Chromium for this test.')), { once: true });
     socket.addEventListener('open', () => resolve(client), { once: true });
   });
 }
@@ -175,7 +175,7 @@ export async function openBrowser({
       const expression = typeof fn === 'string' ? fn : '(' + fn.toString() + ')(...' + JSON.stringify(args) + ')';
       const result = await call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
       if (result.exceptionDetails) {
-        throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text || '浏览器脚本失败。');
+        throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text || 'Browser script failed.');
       }
       return result.result.value;
     }
@@ -191,19 +191,19 @@ export async function openBrowser({
         }
         await delay(80);
       }
-      throw lastError || new Error('页面状态未在时限内出现 ' + String(fn).slice(0, 100));
+      throw lastError || new Error('Page state did not appear in time ' + String(fn).slice(0, 100));
     }
     async function click(selector) {
       return evaluate((sel) => {
         const node = document.querySelector(sel);
-        if (!node || node.disabled || node.hidden) throw new Error('控件不可操作 ' + sel);
+        if (!node || node.disabled || node.hidden) throw new Error('Control is not usable ' + sel);
         node.click();
       }, selector);
     }
     async function type(selector, value) {
       return evaluate((sel, text) => {
         const node = document.querySelector(sel);
-        if (!node) throw new Error('缺少输入控件 ' + sel);
+        if (!node) throw new Error('Missing input control ' + sel);
         node.focus();
         node.value = text;
         node.dispatchEvent(new InputEvent('input', { bubbles: true, data: text }));
@@ -212,7 +212,7 @@ export async function openBrowser({
     async function chooseFile(selector, file) {
       const { root: document } = await call('DOM.getDocument');
       const { nodeId } = await call('DOM.querySelector', { nodeId: document.nodeId, selector });
-      if (!nodeId) throw new Error('缺少导入控件。');
+      if (!nodeId) throw new Error('Missing import control.');
       await call('DOM.setFileInputFiles', { nodeId, files: [file] });
     }
     async function screenshot(path) {
@@ -240,11 +240,11 @@ export async function openBrowser({
       } catch {}
       await delay(70);
     }
-    if (!port || !browserPath) throw new Error('未能启动独立 Chromium 进程。可设置 CF_NEXT_CHROME 指向已安装的 Chromium。');
+    if (!port || !browserPath) throw new Error('Could not start a separate Chromium process. Set CHROME_PATH to an installed Chromium.');
     const browserAddress = '127.0.0.1:' + port;
     const targets = () => fetch('http://' + browserAddress + '/json/list').then((response) => response.json());
     const tab = (await targets()).find((target) => target.type === 'page');
-    if (!tab) throw new Error('Chromium 没有可用于验收的页面。');
+    if (!tab) throw new Error('Chromium has no page to test with.');
     const page = await attachPage(tab);
     return {
       ...page, close, profile,
@@ -259,7 +259,7 @@ export async function openBrowser({
           if (target) return attachPage(target);
           await delay(70);
         }
-        throw new Error('Chromium 未打开预期窗口。');
+        throw new Error('Chromium did not open the expected window.');
       },
     };
   } catch (error) {

@@ -1,4 +1,4 @@
-// 合成测试文案,只用语言标记区分,不是正式译文。
+// Synthetic test text, distinguished only by language tags; not real translations.
 const row = text => ['en', 'es', 'zh', 'zt', 'ja', 'ko'].map(tag => `[${tag}] ${text}`);
 
 export default {

@@ -23,7 +23,7 @@ after(() => rm(root, { recursive: true, force: true }));
 const quiet = { print: () => {} };
 const run = (...argv) => main(argv, { root, ...quiet });
 
-/** 用数值题模板建课包,再填入夹具内容。lesson.mjs 保留模板原样。 */
+/** Create a pack from the numeric template and fill in fixture content. lesson.mjs stays as in the template. */
 async function filled(id = 'pressure') {
   const directory = join(root, 'packs', id);
   await rm(directory, { recursive: true, force: true });
@@ -37,7 +37,7 @@ async function filled(id = 'pressure') {
 async function change(directory, name, from, to) {
   const path = join(directory, name);
   const source = await readFile(path, 'utf8');
-  assert.ok(source.includes(from), `${name} 里找不到 ${from}`);
+  assert.ok(source.includes(from), `${from} not found in ${name}`);
   await writeFile(path, source.replace(from, to));
 }
 
@@ -48,12 +48,12 @@ test('an untouched template lists what is missing and cannot be registered', asy
   await run('init', 'blank', '--subject', 'math');
   const report = await verify({ root, id: 'blank' });
   assert.equal(report.passed, false);
-  assert.match(problems(report, 'contract'), /pack\.json:\d+ 未填写[\s\S]*oracle\.mjs:\d+ 未填写/u);
+  assert.match(problems(report, 'contract'), /pack\.json:\d+ not filled in[\s\S]*oracle\.mjs:\d+ not filled in/u);
   assert.equal(report.checks.grading.status, 'blocked');
-  await assert.rejects(run('register', 'blank'), /没有全部通过/u);
-  await assert.rejects(run('init', 'blank', '--subject', 'math'), /已存在/u);
-  await assert.rejects(run('init', '../escape', '--subject', 'math'), /课包 ID/u);
-  await assert.rejects(run('verify', 'absent'), /没有 packs\/absent/u);
+  await assert.rejects(run('register', 'blank'), /Not all checks passed/u);
+  await assert.rejects(run('init', 'blank', '--subject', 'math'), /already exists/u);
+  await assert.rejects(run('init', '../escape', '--subject', 'math'), /A pack ID/u);
+  await assert.rejects(run('verify', 'absent'), /packs\/absent does not exist/u);
   assert.equal((await readdir(join(root, 'packs'))).includes('absent'), false);
 });
 
@@ -68,11 +68,11 @@ test('a filled template passes every check', async () => {
 
 test('each seeded mistake is caught by its check', async () => {
   const mistakes = [
-    ['grading', 'model.mjs', 'solve: (force, area) => force / area,', 'solve: (force, area) => force * area,', /独立判分/u],
-    ['no-leak', 'lesson.mjs', 'hint: fill(copy.hint, filled), answer:', 'hint: fill(copy.working, filled), answer:', /泄露/u],
-    ['clarify', 'lesson.mjs', 'if (reused && !onlyEdits(', 'if (false && !onlyEdits(', /又被作答/u],
-    ['routing', 'model.mjs', 'keywords: /压强|壓強|\\bpressure\\b/iu,', 'keywords: /压|pressure|什么|y|诗|name|天气/iu,', /过宽/u],
-    ['determinism', 'lesson.mjs', 'const given = model.practice(random);', 'const given = model.practice(random); given.first += (this.n = (this.n ?? 0) + 1);', /不同/u],
+    ['grading', 'model.mjs', 'solve: (force, area) => force / area,', 'solve: (force, area) => force * area,', /independent oracle/u],
+    ['no-leak', 'lesson.mjs', 'hint: fill(copy.hint, filled), answer:', 'hint: fill(copy.working, filled), answer:', /leaks the answer/u],
+    ['clarify', 'lesson.mjs', 'if (reused && !onlyEdits(', 'if (false && !onlyEdits(', /was answered again/u],
+    ['routing', 'model.mjs', 'keywords: /压强|壓強|\\bpressure\\b/iu,', 'keywords: /压|pressure|什么|y|诗|name|天气/iu,', /too broad/u],
+    ['determinism', 'lesson.mjs', 'const given = model.practice(random);', 'const given = model.practice(random); given.first += (this.n = (this.n ?? 0) + 1);', /different/u],
   ];
   for (const [check, file, from, to, expected] of mistakes) {
     const directory = await filled();
@@ -110,17 +110,17 @@ test('uncovered requirements fail the spec check', async () => {
   await change(directory, 'cases.json', '"requirements": ["R3"]', '"requirements": ["R2"]');
   await change(directory, 'knowledge.json', '"requirements": ["R1"]', '"requirements": ["R9"]');
   const report = await verify({ root, id: 'pressure', only: 'spec' });
-  assert.match(problems(report, 'spec'), /R3 没有对应的用例[\s\S]*R1 没有来源|R1 没有来源[\s\S]*R3 没有对应的用例/u);
+  assert.match(problems(report, 'spec'), /R3 has no case[\s\S]*R1 has no source|R1 has no source[\s\S]*R3 has no case/u);
 });
 
 test('registration needs a current full report and installs a loadable pack', async () => {
   const directory = await filled();
   await verify({ root, id: 'pressure', only: 'contract' });
   await rm(join(directory, 'qa', 'verification.json'), { force: true });
-  await assert.rejects(run('register', 'pressure'), /还没有完整的验证报告/u);
+  await assert.rejects(run('register', 'pressure'), /no complete verification report/u);
   assert.equal(await run('verify', 'pressure'), 0);
   await change(directory, 'cases.json', 'solve-zh', 'solve-zh2');
-  await assert.rejects(run('register', 'pressure'), /验证后改过/u);
+  await assert.rejects(run('register', 'pressure'), /changed after verification/u);
   await run('verify', 'pressure');
   assert.equal(await run('register', 'pressure'), 0);
 
@@ -138,7 +138,7 @@ test('every pack installed in the app passes verification and matches its source
     await installPack(web, join(repository, 'packs', name));
     for (const file of [...APP_FILES, 'index.mjs']) {
       assert.equal(await readFile(join(repository, 'web/packs', name, file), 'utf8'),
-        await readFile(join(web, 'packs', name, file), 'utf8'), `${name}/${file} 与源文件不一致,请重新注册`);
+        await readFile(join(web, 'packs', name, file), 'utf8'), `${name}/${file} differs from its source; register it again`);
     }
   }
 });
@@ -150,11 +150,11 @@ test('a registered pack carries its citation and can be removed again', async ()
   assert.match(await readFile(join(root, 'web/packs/pressure/index.mjs'), 'utf8'), /合成测试出处/u);
   assert.equal(await run('unregister', 'pressure'), 0);
   assert.doesNotMatch(await readFile(join(root, 'web/packs/registry.mjs'), 'utf8'), /pressure/u);
-  await assert.rejects(run('unregister', 'pressure'), /没有装/u);
+  await assert.rejects(run('unregister', 'pressure'), /is not installed/u);
 });
 
 test('installPack refuses ids that would overwrite the adapter', async () => {
   const directory = await filled();
   await change(directory, 'pack.json', '"pressure"', '"adapter"');
-  await assert.rejects(installPack(join(root, 'web'), directory), /不可用/u);
+  await assert.rejects(installPack(join(root, 'web'), directory), /cannot be used/u);
 });

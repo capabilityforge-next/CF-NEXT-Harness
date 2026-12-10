@@ -1,49 +1,49 @@
 # pack API v1
 
-课包是现有某一学科下的一个课题。源文件在 `packs/<id>/`,注册后复制到 `web/packs/<id>/`。
+A lesson pack is one topic under an existing subject. Its source is in `packs/<id>/`; registering copies it to `web/packs/<id>/`.
 
-## 文件
+## Files
 
-| 文件 | 内容 | 进应用 |
+| File | Contents | Shipped in the app |
 | --- | --- | --- |
-| `pack.json` | `id`(与目录同名)、`skillId`、`version`、`starter`(条件完整的例题) | 生成到 `index.mjs` |
-| `requirements.json` | 负责人原话和编号要求;`rule` 类要有来源 | 否 |
-| `knowledge.json` | 每条规则的来源、版本、许可 | 否 |
-| `cases.json` | `solve`(带手算的 `answer`,如 `200 Pa`)、`clarify`、`out-of-scope` | 否 |
-| `model.mjs` | 数量、单位、算式、关键词(数值题模板) | 是 |
-| `lesson.mjs` | `detect`、`derive`、`practice` | 是 |
-| `i18n.mjs` | 六语文本,含 `title`、`description` | 是 |
-| `oracle.mjs` | `solve(英文题干) → 数值`,独立复算 | 否 |
+| `pack.json` | `id` (same as the directory name), `skillId`, `version`, `starter` (an example question with all its conditions) | Generated into `index.mjs` |
+| `requirements.json` | The requester's own words and numbered requirements; `rule` requirements need a source | No |
+| `knowledge.json` | Source, version and license of every rule | No |
+| `cases.json` | `solve` (with a hand-worked `answer`, such as `200 Pa`), `clarify`, `out-of-scope` | No |
+| `model.mjs` | Quantities, units, formula and keywords (numeric template) | Yes |
+| `lesson.mjs` | `detect`, `derive`, `practice` | Yes |
+| `i18n.mjs` | Text in six languages, including `title` and `description` | Yes |
+| `oracle.mjs` | `solve(English question) → number`, an independent recalculation | No |
 
-格式见 `schemas/`。`lesson.mjs` 只能导入 `./model.mjs` 和 `./i18n.mjs`,其余 `.mjs` 不能导入任何东西。不用时间、随机源、网络和浏览器存储。静态扫描只防手误,课包代码仍须人工审过。
+Formats are in `schemas/`. `lesson.mjs` may import only `./model.mjs` and `./i18n.mjs`; other `.mjs` files may not import anything. Do not use time, random sources, the network or browser storage. The static scan only catches slips, so pack code still needs human review.
 
-## 文本行
+## Text Lines
 
-一行是六个字符串,顺序 `en, es, zh-Hans, zh-Hant, ja, ko`。每条不换行、首尾无空格、最长 700 字符。
+A line is six strings in the order `en, es, zh-Hans, zh-Hant, ja, ko`. Each string has no line breaks, no leading or trailing spaces, and at most 700 characters.
 
-## 接口
+## Interface
 
 ```js
 detect(text) // → boolean
 derive({ text, data, settings })
-  // → { support: 'supported', hint: 行, answer: [行, …最多 6 条], data? }
-  // → { support: 'clarify', ask: 行, data? }
+  // → { support: 'supported', hint: line, answer: [line, … up to 6], data? }
+  // → { support: 'clarify', ask: line, data? }
 practice(random, { settings })
-  // → { key, prompt: 行, hint: 行, explanation: 行, answer: 字符串, grading? }
+  // → { key, prompt: line, hint: line, explanation: line, answer: string, grading? }
 ```
 
-- `text` 是整句,已做全角和减号归一。
-- `data` 是本课包上一轮存下的普通对象(序列化后不超过 4000 字符),不要原地修改。
-- `random(最小, 最大)` 返回闭区间内的整数。**不是** `Math.random` 那种无参函数。
-- `grading` 省略时按文本相等判分;或 `{ kind: 'number', value, units? }`、`{ kind: 'integers', values }`。
-- `key` 不含空格和冒号;相同的 `key` 视为同一道题。
+- `text` is the whole sentence, with full-width characters and minus signs already normalised.
+- `data` is the plain object this pack saved on the previous turn (at most 4000 characters when serialised). Do not modify it in place.
+- `random(min, max)` returns an integer in the closed range. It is **not** a no-argument function like `Math.random`.
+- Without `grading`, answers are compared as text. Otherwise use `{ kind: 'number', value, units? }` or `{ kind: 'integers', values }`.
+- `key` contains no spaces or colons. The same `key` means the same question.
 
-## 运行时行为
+## Runtime Behaviour
 
-- 内置课题的识别优先。`detect` 要窄。
-- 第一次提问只显示 `hint`,学生选择展开后才显示 `answer`。
-- `derive` 抛错或返回格式不对时,学生看到「无法核对」的提问。
-- 一句话里读不到任何本题条件,必须返回 `clarify`,不能拿 `data` 再答一遍。
-- 只改一个条件、沿用另一个时,这句话里不能还有别的内容;给了 0、负数或两个不同的值时提问。数值题模板已按此实现。
-- `knowledge.json` 的 `cite` 会作为参考资料显示在应用的课程来源里。
-- v1 不支持图示、选择题、学生试算反馈和联网重排。
+- Built-in topics are matched first. Keep `detect` narrow.
+- The first question shows only `hint`; `answer` appears after the student chooses to expand it.
+- If `derive` throws or returns the wrong shape, the student sees a "cannot check this" question.
+- If a sentence contains none of this topic's conditions, you must return `clarify`, not answer again from `data`.
+- When a sentence changes one condition and keeps the other, it must contain nothing else. Ask when given zero, a negative number or two different values. The numeric template already does this.
+- `cite` in `knowledge.json` is shown as a reference among the app's lesson sources.
+- v1 does not support diagrams, multiple choice, feedback on student working or online re-ranking.
