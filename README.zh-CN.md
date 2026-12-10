@@ -174,7 +174,7 @@ CF_NEXT_TEST_SCENES_IN_CHROME=1 CF_NEXT_TEST_READINESS_IN_CHROME=1 CF_NEXT_TEST_
 
 | 范围 | 现状 |
 | --- | --- |
-| 本机服务 | 在 macOS 验证过。Linux 的 CI 配置已写好但还没运行过。Windows 未验证。 |
+| 本机服务 | 在 macOS 验证过。CI 在 Linux 上用 Node.js 22 和 24 运行测试，包括 Chrome 浏览器测试。Windows 未验证。 |
 | `START.command` | macOS 和 Linux。Windows 用 `node tools/serve.mjs --port 8874`。 |
 | 学习设备 | 用桌面 Chromium 的手机尺寸验证过。Android 和 iPhone 真机仍需[人工复验](docs/pwa-device-acceptance.md)。 |
 

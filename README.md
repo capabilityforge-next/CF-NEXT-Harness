@@ -167,7 +167,7 @@ The `verify:*` scripts in `package.json` run browser journeys (PWA install, offl
 
 | Area | Status |
 | --- | --- |
-| Server | Verified on macOS. A CI workflow for Linux is included but has not run yet. Windows is unverified. |
+| Server | Verified on macOS. CI runs the tests on Linux with Node.js 22 and 24, including browser tests in Chrome. Windows is unverified. |
 | `START.command` | macOS and Linux. On Windows, use `node tools/serve.mjs --port 8874`. |
 | Learner devices | Verified in desktop Chromium at phone sizes. Real Android and iPhone devices still need [manual checks](docs/pwa-device-acceptance.md). |
 
